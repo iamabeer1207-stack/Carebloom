@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF8F4" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CareBloom" />
+  <title>🌸 CareBloom — من المعرفة إلى الإزهار</title>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SMOOTH TRANSITIONS (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== */
+    :root {
+      --bg-app: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F4F1EA;
+      --border-card: #B7C9B2;
+      --btn-bg: #7E9F79;
+      --btn-hover: #6A8B65;
+      --btn-text: #FFFFFF;
+      --text-primary: #3E453F;
+      --text-secondary: #6A736C;
+      --accent-green: #7E9F79;
+      --accent-gold: #D4AF5A;
+      --accent-bar: #7E9F79;
+      --accent-soft: #E8F0E6;
+      --accent-ink: #324730;
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(183, 201, 178, 0.65);
+      --shadow-soft: 0 12px 28px -14px rgba(62, 69, 63, 0.14), 0 4px 12px -4px rgba(126, 159, 121, 0.16);
+      --garden-sky-top: #E9F4EA;
+      --garden-sky-bottom: #FDF6EB;
+      --garden-hill-back: #D1E3CD;
+      --garden-hill-front: #9EC798;
+    }
+
+    html.dark {
+      --bg-app: #181D19;
+      --bg-card: #222924;
+      --bg-card-subtle: #1B211D;
+      --border-card: #658668;
+      --btn-bg: #749878;
+      --btn-hover: #628566;
+      --btn-text: #F4F8F4;
+      --text-primary: #F1F5F2;
+      --text-secondary: #B2BDB5;
+      --accent-green: #8FB093;
+      --accent-gold: #E2BE6B;
+      --accent-bar: #8FB093;
+      --accent-soft: rgba(143, 176, 147, 0.2);
+      --accent-ink: #E6F0E7;
+      --glass-bg: rgba(34, 41, 36, 0.94);
+      --glass-border: rgba(101, 134, 104, 0.45);
+      --shadow-soft: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+      --garden-sky-top: #0E151A;
+      --garden-sky-bottom: #192422;
+      --garden-hill-back: #1F2E26;
+      --garden-hill-front: #2A4234;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body,
+    .cb-card,
+    .cb-card-subtle,
+    .cb-btn,
+    .cb-ghost-btn,
+    .cb-glass,
+    .cb-text,
+    .cb-subtext,
+    .cb-progress-fill,
+    .cb-countdown-number,
+    .cb-meadow,
+    .session-plant-btn,
+    .exam-urgency-card {
+      transition:
+        background-color 0.35s ease,
+        background 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        width 0.3s ease,
+        opacity 0.25s ease,
+        transform 0.18s ease;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      padding-bottom: 6.5rem;
+    }
+
+    .container-main {
+      width: 100%;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 0;
+    }
+
+    .stack-lg > * + * {
+      margin-top: 1.15rem;
+    }
+
+    .stack-md > * + * {
+      margin-top: 0.75rem;
+    }
+
+    .stack-sm > * + * {
+      margin-top: 0.45rem;
+    }
+
+    .cb-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+      border-radius: 1.4rem;
+      padding: 1.2rem;
+    }
+
+    .cb-card-subtle {
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-card);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .cb-btn {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .cb-btn:hover {
+      background-color: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cb-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cb-ghost-btn {
+      background-color: var(--bg-card-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-card);
+      border-radius: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .cb-ghost-btn:hover {
+      opacity: 0.92;
+    }
+
+    .cb-ghost-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cb-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cb-text {
+      color: var(--text-primary);
+    }
+
+    .cb-subtext {
+      color: var(--text-secondary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       TOP HEADER
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .top-header-inner {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      line-height: 1;
+      text-align: center;
+      padding: 0;
+      flex-shrink: 0;
+      background-color: var(--accent-soft);
+      border-color: var(--border-card);
+    }
+
+    .brand-emblem-glyph {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      line-height: 1;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nursing-chip {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      border: 1px solid var(--border-card);
+    }
+
+    .brand-sub {
+      margin: 0.1rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .header-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       HOME TAB: 1. SPOTLIGHT -> 2. SCHEDULE -> 3. TIMER -> 4. WATER & QURAN -> 5. ENERGY
+       ===================================================================== */
+    .spotlight-box {
+      text-align: center;
+      padding: 1.35rem 1rem;
+      border-radius: 1.35rem;
+      border: 2px solid var(--border-card);
+    }
+
+    .spotlight-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .spotlight-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-days-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 0.35rem 0;
+    }
+
+    .cb-countdown-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .spotlight-unit {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .spotlight-date {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 1rem;
+    }
+
+    .exam-add-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .exam-add-grid {
+        grid-template-columns: 5.5rem 1.4fr 1fr auto;
+      }
+    }
+
+    .pill-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .done-tag-badge {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      border: 1px solid var(--border-card);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .timer-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .timer-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cb-input, .cb-select {
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .timer-face {
+      text-align: center;
+      padding: 1.15rem 1rem;
+      border-radius: 1.15rem;
+    }
+
+    .timer-clock {
+      font-size: 2.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.72rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-card);
+      margin-top: 0.75rem;
+    }
+
+    .cb-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .timer-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 480px) {
+      .timer-actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Water & Quran Daily Tracker */
+    .water-quran-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .water-quran-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tracker-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: 1.1rem;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.75rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 0;
+    }
+
+    /* =====================================================================
+       STUDY TAB
+       ===================================================================== */
+    .subject-header-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex: 1;
+      text-align: right;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.95rem;
+    }
+
+    .nursing-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 0.42rem;
+      border: 1.75px solid var(--border-card);
+      background-color: var(--bg-card);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nursing-checkbox:checked {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .nursing-checkbox:checked::before {
+      content: "";
+      width: 0.72rem;
+      height: 0.72rem;
+      background-color: #FFFFFF;
+      clip-path: polygon(
+        35% 0%, 65% 0%,
+        65% 35%, 100% 35%,
+        100% 65%, 65% 65%,
+        65% 100%, 35% 100%,
+        35% 65%, 0% 65%,
+        0% 35%, 35% 35%
+      );
+    }
+
+    .topic-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    /* =====================================================================
+       GARDEN TAB: GRASS PLOTS WITH SVG BOTANICAL SESSION PLANTS
+       ===================================================================== */
+    .cb-meadow {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.65rem;
+      border: 1.5px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+      padding: 1.25rem;
+      background: linear-gradient(
+        180deg,
+        var(--garden-sky-top) 0%,
+        var(--garden-sky-bottom) 42%,
+        var(--garden-hill-back) 42%,
+        var(--garden-hill-front) 100%
+      );
+    }
+
+    .grass-stage {
+      position: relative;
+      min-height: 17.5rem;
+      border-radius: 1.35rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem 0.75rem 1rem;
+    }
+
+    .grass-plants-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .session-plant-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .session-plant-btn:hover,
+    .session-plant-btn.is-selected {
+      transform: scale(1.08);
+    }
+
+    @keyframes swayPlant {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.6deg) translateY(-2px); }
+    }
+
+    @keyframes sproutPop {
+      0% { opacity: 0; transform: scale(0.45) translateY(10px); }
+      75% { opacity: 1; transform: scale(1.05) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+
+    .plant-sway {
+      animation: sproutPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, swayPlant 4.2s ease-in-out 0.6s infinite;
+      transform-origin: bottom center;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .botanical-svg {
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.16));
+    }
+
+    .subject-minutes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .subject-minutes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .subject-minute-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.95rem;
+    }
+
+    /* =====================================================================
+       LIBRARY TAB
+       ===================================================================== */
+    .library-resources-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .library-resources-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .library-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       CAREBLOOM TAB: CLOSED BOOK -> OPEN BOOK -> FLOWER SVG JOURNEY & BADGES
+       ===================================================================== */
+    .bloom-showcase-card {
+      position: relative;
+      border-radius: 1.5rem;
+      border: 1.5px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+      padding: 1.25rem;
+      background: linear-gradient(
+        180deg,
+        rgba(229, 243, 232, 0.82) 0%,
+        rgba(244, 249, 242, 0.94) 55%,
+        rgba(249, 247, 241, 0.98) 100%
+      );
+    }
+
+    html.dark .bloom-showcase-card {
+      background: linear-gradient(
+        180deg,
+        rgba(33, 52, 40, 0.88) 0%,
+        rgba(29, 39, 33, 0.95) 60%,
+        rgba(36, 43, 38, 0.98) 100%
+      );
+    }
+
+    .bloom-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .bloom-stage-viewport {
+      min-height: 14rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 0.5rem 0.75rem;
+      position: relative;
+    }
+
+    .bloom-ground-platform {
+      width: 12.5rem;
+      height: 1.8rem;
+      border-radius: 999px;
+      background: rgba(154, 189, 155, 0.45);
+      margin-top: -0.35rem;
+    }
+
+    html.dark .bloom-ground-platform {
+      background: rgba(108, 154, 114, 0.28);
+    }
+
+    .bloom-milestones-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .bloom-milestone-pill {
+      background-color: var(--bg-card);
+      border: 1.25px solid rgba(183, 201, 178, 0.7);
+      border-radius: 0.85rem;
+      padding: 0.45rem 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .bloom-milestone-pill.is-active {
+      border-color: #D4AF5A;
+      box-shadow: 0 0 0 1.5px rgba(212, 175, 90, 0.38);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .achievements-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .achievement-tile {
+      border-radius: 1rem;
+      padding: 0.8rem 0.9rem;
+      background-color: var(--bg-card-subtle);
+      border: 1px solid rgba(183, 201, 178, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .achievement-tile.is-unlocked {
+      border-color: var(--accent-green);
+      background-color: var(--accent-soft);
+    }
+
+    /* Personal Leaderboard inside CareBloom Tab */
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .leaderboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .leaderboard-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 1rem;
+    }
+
+    .leaderboard-rank-badge {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      .records-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .record-tile {
+      border-radius: 1rem;
+      padding: 0.7rem 0.75rem;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       BOTTOM NAVIGATION BAR (EXACT 5 TABS IN RTL ORDER)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0.85rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      width: 95%;
+      max-width: 42rem;
+      border-radius: 1.5rem;
+      padding: 0.35rem;
+      border: 1px solid var(--glass-border);
+    }
+
+    .bottom-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.2rem;
+    }
+
+    .nav-tab-btn {
+      border: none;
+      border-radius: 1.1rem;
+      padding: 0.55rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       MODALS & TOAST BANNER
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 28rem;
+      border: 1.5px solid var(--border-card);
+      text-align: center;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 0.9rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-1rem);
+      z-index: 60;
+      width: 92%;
+      max-width: 28rem;
+      padding: 0.75rem 1rem;
+      border-radius: 1.1rem;
+      border-color: var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast-banner.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Dismissible Reminder / Status Banner -->
+  <div id="cb-toast" class="toast-banner cb-card" role="status" aria-live="polite">
+    <span id="cb-toast-message" class="cb-text" style="font-size: 0.82rem; font-weight: 800;"></span>
+    <button
+      type="button"
+      onclick="hideToast()"
+      class="cb-ghost-btn cb-subtext"
+      style="padding: 0.25rem 0.55rem; font-size: 0.75rem;"
+      aria-label="إغلاق التنبيه"
+    >✕</button>
+  </div>
+
+  <!-- Reminder & Session Completion Modal -->
+  <div id="reminder-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reminder-modal-title">
+    <div class="modal-box cb-card stack-md">
+      <div id="reminder-modal-icon" style="font-size: 2rem;">🤍</div>
+
+      <div class="stack-sm">
+        <h3 id="reminder-modal-title" class="cb-text" style="margin: 0; font-size: 1.08rem; font-weight: 800;">تذكير بالذكر</h3>
+        <p id="reminder-modal-subtitle" class="cb-subtext" style="margin: 0; font-size: 0.78rem;">اذكر الله واحتسب الأجر 🌸</p>
+      </div>
+
+      <div class="cb-card-subtle">
+        <p
+          id="reminder-dhikr-text"
+          class="cb-text"
+          style="margin: 0; font-weight: 800; font-size: clamp(1.12rem, 2.6vw, 1.45rem); line-height: 1.9;"
+        >
+          سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ
+        </p>
+      </div>
+
+      <div id="reminder-study-note" class="hidden cb-card-subtle cb-text" style="font-size: 0.82rem; font-weight: 700;">
+        وقفة مراجعة هادئة: راجعي فكرة واحدة من مادتكِ الحالية ثم واصلي بثقة.
+      </div>
+
+      <!-- Water & Quran page prompts shown ONLY when a session finishes -->
+      <div id="reminder-session-prompts" class="hidden stack-sm" style="text-align: right;">
+        <div class="cb-card-subtle cb-text" style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.84rem; font-weight: 800;">
+          <span style="font-size: 1.25rem;">💧</span>
+          <span>اشربي ماء لترطيب ذهنكِ وتركيزكِ أثناء المذاكرة 💧</span>
+        </div>
+        <div class="cb-card-subtle cb-text" style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.84rem; font-weight: 800;">
+          <span style="font-size: 1.25rem;">📖</span>
+          <span>اقرئي صفحات من القرآن لتجديد السكينة والبركة 📖</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeReminderModal()" class="cb-btn" style="width: 100%; padding: 0.7rem 1rem; font-size: 0.88rem;">
+        ✓ تم
+      </button>
+    </div>
+  </div>
+
+  <!-- Fallback Link Modal When Popups Are Blocked -->
+  <div id="link-fallback-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="link-fallback-title">
+    <div class="modal-box cb-card stack-md" style="text-align: right;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+        <h3 id="link-fallback-title" class="cb-text" style="margin: 0; font-size: 1rem; font-weight: 800;">فتح الرابط</h3>
+        <button
+          type="button"
+          onclick="closeLinkFallbackModal()"
+          class="cb-ghost-btn cb-text"
+          style="padding: 0.25rem 0.55rem; font-size: 0.75rem;"
+          aria-label="إغلاق نافذة الرابط"
+        >✕</button>
+      </div>
+
+      <p class="cb-subtext" style="margin: 0; font-size: 0.78rem; line-height: 1.6;">
+        تم حظر فتح النافذة تلقائيًا؛ يمكنكِ فتح الرابط مباشرة من الزر أدناه:
+      </p>
+
+      <div
+        id="link-fallback-url-box"
+        class="cb-card-subtle cb-text"
+        style="font-size: 0.75rem; word-break: break-all; user-select: all;"
+      ></div>
+
+      <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+        <button type="button" onclick="closeLinkFallbackModal()" class="cb-ghost-btn cb-text" style="padding: 0.5rem 0.8rem; font-size: 0.8rem;">
+          إغلاق
+        </button>
+        <a
+          id="link-fallback-direct-anchor"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cb-btn"
+          style="padding: 0.52rem 0.95rem; font-size: 0.82rem;"
+        >
+          فتح الرابط ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="top-header cb-glass">
+    <div class="top-header-inner">
+      <div class="brand-group">
+        <div class="brand-emblem cb-card-subtle" aria-hidden="true">
+          <span class="brand-emblem-glyph">🌸</span>
+        </div>
+        <div>
+          <h1 class="brand-title cb-text">
+            <span>CareBloom</span>
+            <span class="nursing-chip">🩺 طالبة تمريض</span>
+          </h1>
+          <p class="brand-sub cb-subtext">من المعرفة إلى الإزهار • From Knowledge to Bloom</p>
+        </div>
+      </div>
+
+      <div class="header-meta-right">
+        <button
+          type="button"
+          id="periodic-reminders-toggle-btn"
+          onclick="togglePeriodicReminders()"
+          class="cb-ghost-btn cb-text"
+          style="padding: 0.42rem 0.68rem; font-size: 0.74rem;"
+        >
+          <span id="periodic-bell-icon">🔔</span>
+          <span id="periodic-bell-label">التنبيهات مفعلة</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          class="cb-ghost-btn cb-text"
+          style="padding: 0.45rem 0.75rem; font-size: 0.76rem;"
+          aria-label="تبديل الوضع الليلي والنهاري"
+        >
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">ليلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container-main">
+    <!-- TAB 1: الرئيسية (1. SPOTLIGHT -> 2. SCHEDULE -> 3. TIMER -> 4. WATER & QURAN -> 5. AUTOMATIC ENERGY) -->
+    <section id="tab-home" class="tab-panel stack-lg">
+      <!-- 1. Nearest Upcoming Exam Spotlight Card -->
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">⏳ العد التنازلي للاختبارات</h2>
+            <p id="countdown-today-gregorian" class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;"></p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <label for="sim-date-input" class="cb-subtext" style="font-size: 0.74rem; font-weight: 700;">تاريخ:</label>
+            <input
+              type="date"
+              id="sim-date-input"
+              onchange="onSimDateChange(this.value)"
+              class="cb-input cb-card-subtle cb-text"
+            />
+            <button
+              type="button"
+              id="reset-sim-date-btn"
+              onclick="resetSimDate()"
+              class="hidden cb-btn"
+              style="padding: 0.4rem 0.65rem; font-size: 0.74rem;"
+            >
+              اليوم
+            </button>
+          </div>
+        </div>
+
+        <div id="spotlight-exam-box" class="spotlight-box exam-urgency-card cb-card-subtle">
+          <div class="spotlight-label cb-subtext">🔥 الاختبار الأقرب</div>
+          <div id="spotlight-exam-title" class="spotlight-title cb-text">—</div>
+          <div class="spotlight-days-row">
+            <span id="spotlight-exam-days" class="cb-countdown-number">—</span>
+            <span id="spotlight-exam-unit" class="spotlight-unit cb-subtext">يومًا</span>
+          </div>
+          <div id="spotlight-exam-date" class="spotlight-date cb-subtext">—</div>
+        </div>
+      </div>
+
+      <!-- 2. Exams Schedule Card ("جدول الاختبارات") -->
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <h2 class="cb-text" style="margin: 0; font-size: 1rem; font-weight: 800;">📅 جدول الاختبارات</h2>
+          <span class="pill-badge cb-card-subtle cb-subtext">مرتب زمنيًا</span>
+        </div>
+
+        <div class="exam-add-grid">
+          <input
+            type="text"
+            id="new-exam-icon"
+            value="🩺"
+            maxlength="4"
+            aria-label="أيقونة الاختبار"
+            class="cb-input cb-card-subtle cb-text"
+            style="text-align: center;"
+          />
+          <input
+            type="text"
+            id="new-exam-name"
+            placeholder="اسم الاختبار..."
+            aria-label="اسم الاختبار"
+            class="cb-input cb-card-subtle cb-text"
+          />
+          <input
+            type="date"
+            id="new-exam-date"
+            value="2027-01-10"
+            aria-label="تاريخ الاختبار"
+            class="cb-input cb-card-subtle cb-text"
+          />
+          <button type="button" onclick="addExamItem()" class="cb-btn" style="padding: 0.48rem 0.85rem; font-size: 0.78rem;">
+            + إضافة
+          </button>
+        </div>
+
+        <div id="exam-schedule-container" class="stack-sm"></div>
+      </div>
+
+      <!-- 3. Focus Timer Card ("مؤقت المذاكرة") -->
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">⏱️ مؤقت المذاكرة</h2>
+            <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;">تُزرع نبتة مستقلة على العشب عند اكتمال الجلسة</p>
+          </div>
+          <span id="timer-badge" class="pill-badge cb-card-subtle cb-text">جاهز</span>
+        </div>
+
+        <div class="timer-controls-bar">
+          <div class="preset-group">
+            <button type="button" onclick="selectPresetMinutes(25)" class="cb-ghost-btn cb-text" style="padding: 0.38rem 0.68rem; font-size: 0.76rem;">25 د</button>
+            <button type="button" onclick="selectPresetMinutes(45)" class="cb-ghost-btn cb-text" style="padding: 0.38rem 0.68rem; font-size: 0.76rem;">45 د</button>
+            <button type="button" onclick="selectPresetMinutes(50)" class="cb-ghost-btn cb-text" style="padding: 0.38rem 0.68rem; font-size: 0.76rem;">50 د</button>
+            <button type="button" onclick="selectPresetMinutes(60)" class="cb-ghost-btn cb-text" style="padding: 0.38rem 0.68rem; font-size: 0.76rem;">60 د</button>
+            <div style="display: inline-flex; align-items: center; gap: 0.3rem;">
+              <input
+                type="number"
+                id="custom-timer-minutes-input"
+                min="1"
+                max="360"
+                step="1"
+                placeholder="دقائق مخصصة"
+                aria-label="إدخال عدد دقائق مخصص للمؤقت"
+                onkeydown="if(event.key==='Enter'){applyCustomTimerMinutes();}"
+                class="cb-input cb-card-subtle cb-text"
+                style="width: 6.2rem; padding: 0.36rem 0.55rem; font-size: 0.76rem;"
+              />
+              <button
+                type="button"
+                onclick="applyCustomTimerMinutes()"
+                class="cb-ghost-btn cb-text"
+                style="padding: 0.38rem 0.65rem; font-size: 0.75rem;"
+              >
+                تطبيق
+              </button>
+            </div>
+          </div>
+
+          <div class="timer-select-group">
+            <label for="timer-subject-select" class="cb-subtext" style="font-size: 0.76rem; font-weight: 700;">المادة:</label>
+            <select
+              id="timer-subject-select"
+              onchange="onTimerSubjectChange(this.value)"
+              class="cb-select cb-card-subtle cb-text"
+            ></select>
+          </div>
+        </div>
+
+        <div class="timer-face cb-card-subtle">
+          <div id="timer-clock" class="timer-clock cb-text" dir="ltr">25:00</div>
+          <div class="progress-track">
+            <div id="timer-bar" class="cb-progress-fill" style="width: 100%; background-color: var(--accent-bar);"></div>
+          </div>
+        </div>
+
+        <div class="timer-actions-grid">
+          <button type="button" onclick="toggleStudyTimer()" class="cb-btn" style="padding: 0.72rem 0.9rem; font-size: 0.86rem;">
+            <span id="timer-toggle-icon">▶️</span>
+            <span id="timer-toggle-label">ابدئي المذاكرة</span>
+          </button>
+          <button type="button" onclick="completeStudySession()" class="cb-btn" style="padding: 0.72rem 0.9rem; font-size: 0.86rem;">
+            <span>🌿</span>
+            <span>إتمام الجلسة</span>
+          </button>
+          <button type="button" onclick="resetStudyTimer()" class="cb-ghost-btn cb-text" style="padding: 0.72rem 0.9rem; font-size: 0.86rem;">
+            <span>🔄</span>
+            <span>إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Daily Water & Quran Page Tracker ("شرب الماء وقراءة القرآن") -->
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">💧 شرب الماء وقراءة القرآن</h2>
+            <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;">عدّاد يومي حر يمكنكِ زيادته أو إنقاصه متى شئتِ</p>
+          </div>
+          <span class="pill-badge cb-card-subtle cb-subtext">حفظ يومي</span>
+        </div>
+
+        <div class="water-quran-grid">
+          <div class="tracker-box cb-card-subtle">
+            <div style="min-width: 0;">
+              <div class="cb-text" style="font-size: 0.9rem; font-weight: 800;">💧 شرب الماء</div>
+              <div id="water-count-label" class="cb-subtext" style="font-size: 0.78rem; font-weight: 700; margin-top: 0.2rem;">0 كوب اليوم</div>
+            </div>
+            <div class="stepper-group">
+              <button
+                type="button"
+                onclick="adjustDailyTracker('water', -1)"
+                class="cb-ghost-btn cb-text stepper-btn"
+                aria-label="إنقاص كوب ماء"
+              >−</button>
+              <button
+                type="button"
+                onclick="adjustDailyTracker('water', 1)"
+                class="cb-btn stepper-btn"
+                aria-label="زيادة كوب ماء"
+              >+</button>
+            </div>
+          </div>
+
+          <div class="tracker-box cb-card-subtle">
+            <div style="min-width: 0;">
+              <div class="cb-text" style="font-size: 0.9rem; font-weight: 800;">📖 قراءة القرآن</div>
+              <div id="quran-count-label" class="cb-subtext" style="font-size: 0.78rem; font-weight: 700; margin-top: 0.2rem;">0 صفحة اليوم</div>
+            </div>
+            <div class="stepper-group">
+              <button
+                type="button"
+                onclick="adjustDailyTracker('quran', -1)"
+                class="cb-ghost-btn cb-text stepper-btn"
+                aria-label="إنقاص صفحة قرآن"
+              >−</button>
+              <button
+                type="button"
+                onclick="adjustDailyTracker('quran', 1)"
+                class="cb-btn stepper-btn"
+                aria-label="زيادة صفحة قرآن"
+              >+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Single-Day Automatic Energy Card ("⚡ طاقتي اليوم") -->
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">⚡ طاقتي اليوم</h2>
+            <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;">تُحدد تلقائيًا ليوم واحد بناءً على فصول ومواد وجلسات اليوم</p>
+          </div>
+          <span id="energy-status-badge" class="pill-badge cb-btn">🌱 بداية هادئه</span>
+        </div>
+
+        <div class="cb-card-subtle stack-sm">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.55rem;">
+              <span id="energy-tier-icon" style="font-size: 1.35rem;">🌱</span>
+              <div>
+                <div id="energy-tier-title" class="cb-text" style="font-size: 0.96rem; font-weight: 800;">بداية هادئه</div>
+                <div id="energy-breakdown-text" class="cb-subtext" style="font-size: 0.75rem; font-weight: 700; margin-top: 0.12rem;">
+                  0 فصل اليوم • 0 مادة مكتملة اليوم • 0 د جلسات اليوم
+                </div>
+              </div>
+            </div>
+            <span id="energy-percent-pill" class="pill-badge cb-card cb-text">0%</span>
+          </div>
+
+          <div class="progress-track" style="margin-top: 0.45rem;">
+            <div id="energy-progress-bar" class="cb-progress-fill" style="width: 0%; background-color: var(--accent-bar);"></div>
+          </div>
+        </div>
+
+        <div id="energy-guidance-note" class="cb-card-subtle cb-subtext" style="font-size: 0.8rem; font-weight: 700; line-height: 1.65;">
+          بداية هادئه: نبدأ اليوم بطمأنينة وخطوات بسيطة؛ تحديد فصل أو إتمام جلسة يرفعكِ نحو متزن ثم متألق.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: الدراسة (NO SUBJECT DELETE BUTTON, CHAPTER DELETE + ADD CHAPTER, 100% SORT BOTTOM) -->
+    <section id="tab-study" class="tab-panel hidden stack-lg">
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">📚 قائمة مواد المذاكرة</h2>
+            <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;">المواد المكتملة 100% تنتقل تلقائياً إلى أسفل القائمة</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" onclick="setAllSubjectsCollapsed(false)" class="cb-ghost-btn cb-text" style="padding: 0.4rem 0.7rem; font-size: 0.75rem;">توسيع الكل</button>
+            <button type="button" onclick="setAllSubjectsCollapsed(true)" class="cb-ghost-btn cb-text" style="padding: 0.4rem 0.7rem; font-size: 0.75rem;">طي الكل</button>
+          </div>
+        </div>
+
+        <input
+          type="search"
+          id="study-search-input"
+          oninput="renderStudyTab()"
+          placeholder="ابحثي عن مادة أو فصل..."
+          class="cb-input cb-card-subtle cb-text"
+          style="width: 100%; padding: 0.68rem 0.95rem; font-size: 0.85rem;"
+        />
+
+        <!-- Add New Subject Form -->
+        <div class="cb-card-subtle stack-sm">
+          <div class="cb-text" style="font-size: 0.82rem; font-weight: 800;">+ إضافة مادة دراسية جديدة</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <input
+              type="text"
+              id="new-subject-icon"
+              value="📘"
+              maxlength="4"
+              aria-label="أيقونة المادة"
+              class="cb-input cb-card cb-text"
+              style="width: 4.2rem; text-align: center;"
+            />
+            <input
+              type="text"
+              id="new-subject-title"
+              placeholder="اسم المادة الجديدة..."
+              aria-label="اسم المادة الجديدة"
+              class="cb-input cb-card cb-text"
+              style="flex: 1; min-width: 11rem;"
+            />
+            <button type="button" onclick="addSubjectItem()" class="cb-btn" style="padding: 0.48rem 0.85rem; font-size: 0.78rem;">
+              إضافة مادة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="study-subjects-list" class="stack-md"></div>
+    </section>
+
+    <!-- TAB 3: الحديقة (GRASS PLOTS WITH SVG PLANTS PER COMPLETED SESSION) -->
+    <section id="tab-garden" class="tab-panel hidden stack-lg">
+      <div class="cb-meadow stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; position: relative; z-index: 2;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">🌿 الحديقة على العشب</h2>
+            <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;">كل جلسة مذاكرة تزرع نبتتها الخاصة على رقعة عشب مستقلة</p>
+          </div>
+          <span class="pill-badge cb-glass cb-text">اضغطي أو مرري على النبتة</span>
+        </div>
+
+        <!-- Grass Field -->
+        <div class="grass-stage">
+          <svg
+            viewBox="0 0 800 180"
+            preserveAspectRatio="none"
+            style="position: absolute; inset: auto 0 0 0; width: 100%; height: 8.8rem; pointer-events: none;"
+            aria-hidden="true"
+          >
+            <path d="M0,55 Q200,25 400,52 T800,48 L800,180 L0,180 Z" fill="var(--garden-hill-back)" opacity="0.92"></path>
+            <path d="M0,88 Q240,60 480,86 T800,78 L800,180 L0,180 Z" fill="var(--garden-hill-front)"></path>
+            <g stroke="#4E7351" stroke-width="2.6" stroke-linecap="round" opacity="0.65">
+              <path d="M65,124 L59,106" />
+              <path d="M74,126 L78,104" />
+              <path d="M210,134 L204,114" />
+              <path d="M350,118 L346,99" />
+              <path d="M495,128 L490,107" />
+              <path d="M640,122 L646,102" />
+              <path d="M745,132 L739,112" />
+            </g>
+          </svg>
+
+          <div
+            id="garden-selected-info"
+            class="hidden cb-glass cb-text"
+            style="position: relative; z-index: 3; align-self: center; margin-bottom: 0.75rem; padding: 0.45rem 0.9rem; border-radius: 1rem; font-size: 0.8rem; font-weight: 800;"
+          ></div>
+
+          <div id="garden-sessions-field" class="grass-plants-row"></div>
+        </div>
+
+        <!-- Summary Stats & Subject Breakdown -->
+        <div class="cb-glass stack-sm" style="position: relative; z-index: 2; border-radius: 1.25rem; padding: 1rem;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <h3 class="cb-text" style="margin: 0; font-size: 0.95rem; font-weight: 800;">📊 إحصاءات النباتات والدقائق والجلسات</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+              <span id="garden-plants-count" class="pill-badge cb-card cb-text">0 نبتة</span>
+              <span id="garden-total-minutes" class="pill-badge cb-btn">إجمالي المذاكرة: 0 دقيقة</span>
+              <span id="garden-sessions-count" class="pill-badge cb-card cb-text">0 جلسة مكتملة</span>
+            </div>
+          </div>
+
+          <div id="garden-subject-minutes-box" class="subject-minutes-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: المكتبة (FIXED LINKS + OPEN WITH FALLBACK & COPY ONLY; NO EDIT OR DEFAULT) -->
+    <section id="tab-library" class="tab-panel hidden stack-lg">
+      <div class="cb-card stack-md">
+        <div>
+          <h2 class="cb-text" style="margin: 0; font-size: 1.05rem; font-weight: 800;">📖 المكتبة</h2>
+          <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.76rem;">ملفا المصطلحات الطبية (Q1 &amp; Q2) وروابط علم الاجتماع والمفاهيم الثابتة</p>
+        </div>
+
+        <div class="stack-sm">
+          <h3 class="cb-text" style="margin: 0; font-size: 0.94rem; font-weight: 800;">📁 ملفات الإنجليزي (Medical Terminology)</h3>
+          <div id="library-english-files" class="library-resources-grid"></div>
+        </div>
+
+        <div class="stack-sm" style="padding-top: 0.25rem;">
+          <h3 class="cb-text" style="margin: 0; font-size: 0.94rem; font-weight: 800;">🔗 روابط علم الاجتماع والمفاهيم</h3>
+          <div id="library-subject-links" class="library-resources-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: كير بلوم (CLOSED BOOK -> OPEN BOOK -> FULL FLOWER SVG JOURNEY, BADGES & PERSONAL LEADERBOARD) -->
+    <section id="tab-carebloom" class="tab-panel hidden stack-lg">
+      <div class="bloom-showcase-card stack-md">
+        <div class="bloom-top-row">
+          <div style="text-align: right;">
+            <div id="book-left-percent" class="cb-text" style="font-size: 1.05rem; font-weight: 800; line-height: 1.2;">0%</div>
+            <div id="book-left-stage" class="cb-subtext" style="font-size: 0.78rem; font-weight: 700; margin-top: 0.15rem;">📕 كتاب مغلق</div>
+          </div>
+
+          <div style="text-align: left;">
+            <div class="cb-subtext" style="font-size: 0.78rem; font-weight: 700;">رحلة الإزهار البصرية</div>
+            <div id="book-right-sprout" class="cb-text" style="font-size: 0.98rem; font-weight: 800; margin-top: 0.12rem;">0% 🌱 بذرة</div>
+          </div>
+        </div>
+
+        <div class="bloom-stage-viewport">
+          <div id="book-bloom-visual" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 9.2rem;"></div>
+          <div class="bloom-ground-platform" aria-hidden="true"></div>
+        </div>
+
+        <div id="book-milestones-row" class="bloom-milestones-row"></div>
+      </div>
+
+      <div class="cb-card stack-md">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <h2 class="cb-text" style="margin: 0; font-size: 1rem; font-weight: 800;">🏆 أوسمة الإنجاز</h2>
+          <span id="book-achievements-count" class="pill-badge cb-card-subtle cb-subtext">0 / 3</span>
+        </div>
+        <div id="book-achievements-grid" class="achievements-grid"></div>
+      </div>
+
+      <!-- Personal Leaderboard Card ("🥇 لوحة الصدارة الشخصية") -->
+      <div class="cb-card stack-md">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <h2 class="cb-text" style="margin: 0; font-size: 1rem; font-weight: 800;">🥇 لوحة الصدارة الشخصية</h2>
+            <p class="cb-subtext" style="margin: 0.18rem 0 0; font-size: 0.76rem;">أرقامكِ القياسية الشخصية وترتيب أفضل أيامك وموادك</p>
+          </div>
+          <span class="pill-badge cb-card-subtle cb-text">إنجازي الذاتي</span>
+        </div>
+
+        <div id="leaderboard-records-grid" class="records-grid"></div>
+
+        <div class="leaderboard-grid">
+          <div class="cb-card-subtle stack-sm">
+            <div class="cb-text" style="font-size: 0.88rem; font-weight: 800;">📅 صدارة أيام المذاكرة</div>
+            <div id="leaderboard-days-list" class="stack-sm"></div>
+          </div>
+
+          <div class="cb-card-subtle stack-sm">
+            <div class="cb-text" style="font-size: 0.88rem; font-weight: 800;">📚 صدارة المواد الدراسية</div>
+            <div id="leaderboard-subjects-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creator Credit Note Beneath Leaderboard -->
+      <div class="cb-card-subtle" style="text-align: center; padding: 0.9rem 1rem;">
+        <p class="cb-text" style="margin: 0; font-size: 0.85rem; font-weight: 800;">
+          🌸 صُمّم وبُني بحب بواسطة <span style="color: var(--accent-green);">عبير نبيل</span>
+        </p>
+        <p class="cb-subtext" style="margin: 0.2rem 0 0; font-size: 0.74rem; font-weight: 700;">
+          CareBloom — رفيق رحلتكِ الدراسية نحو الإزهار
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Bar: Exact 5 Tabs in RTL Order -->
+  <nav class="bottom-nav cb-glass" aria-label="التنقل الرئيسي">
+    <div class="bottom-nav-grid">
+      <button type="button" data-nav-tab="home" onclick="switchTab('home')" class="nav-tab-btn">
+        <span style="font-size: 1rem;">🏠</span>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" data-nav-tab="study" onclick="switchTab('study')" class="nav-tab-btn">
+        <span style="font-size: 1rem;">📚</span>
+        <span>الدراسة</span>
+      </button>
+      <button type="button" data-nav-tab="garden" onclick="switchTab('garden')" class="nav-tab-btn">
+        <span style="font-size: 1rem;">🌿</span>
+        <span>الحديقة</span>
+      </button>
+      <button type="button" data-nav-tab="library" onclick="switchTab('library')" class="nav-tab-btn">
+        <span style="font-size: 1rem;">📖</span>
+        <span>المكتبة</span>
+      </button>
+      <button type="button" data-nav-tab="carebloom" onclick="switchTab('carebloom')" class="nav-tab-btn">
+        <span style="font-size: 1rem;">🌸</span>
+        <span>كير بلوم</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =================================================================
+         DATA CATALOGS & FIXED OFFICIAL LINKS
+         ================================================================= */
+      const DEFAULT_EXAMS = [
+        { id: 'eng', icon: '🇬🇧', name: 'English', date: '2026-12-20' },
+        { id: 'isl', icon: '☪️', name: 'ثقافة إسلامية', date: '2026-12-24' },
+        { id: 'prg', icon: '💻', name: 'Programming', date: '2026-12-27' },
+        { id: 'bio', icon: '🧬', name: 'Biology', date: '2026-12-29' },
+        { id: 'soc', icon: '👥', name: 'Sociology', date: '2027-01-03' },
+        { id: 'bsc', icon: '🩺', name: 'Basic Nursing', date: '2027-01-04' }
+      ];
+
+      const DEFAULT_SUBJECTS = [
+        {
+          id: 'english',
+          icon: '🇬🇧',
+          plantStyle: 'lavender-spike',
+          plantColor: '#2563EB',
+          leafColor: '#15803D',
+          centerColor: '#FBBF24',
+          title: 'English',
+          topics: [
+            'Q1 Medical terminology',
+            'Q2 Medical terminology',
+            'Health Care Unit 1',
+            'Health Care Unit 2',
+            'Health Care Unit 3',
+            'Health Care Unit 4',
+            'Health Care Unit 5',
+            'Health Care Unit 6',
+            'Health Care Unit 7',
+            'Listening & Reading'
+          ]
+        },
+        {
+          id: 'islamic',
+          icon: '☪️',
+          plantStyle: 'emerald-fern',
+          plantColor: '#059669',
+          leafColor: '#047857',
+          centerColor: '#A7F3D0',
+          title: 'ثقافة إسلامية',
+          topics: [
+            'الإيمان باليوم الآخر',
+            'الإيمان بالقدر',
+            'حقيقة العبادة',
+            'دوافع العبادة',
+            'قبول العبادة',
+            'رأس العبادة',
+            'الصوارف عن العبادة',
+            'التفريط في العبادة'
+          ]
+        },
+        {
+          id: 'programming',
+          icon: '💻',
+          plantStyle: 'sun-daisy',
+          plantColor: '#D97706',
+          leafColor: '#3F7D4A',
+          centerColor: '#78350F',
+          title: 'Programming',
+          topics: ['Chapter 2', 'Chapter 3', 'Chapter 4', 'Chapter 5', 'Chapter 6']
+        },
+        {
+          id: 'biology',
+          icon: '🧬',
+          plantStyle: 'coral-tulip',
+          plantColor: '#DC2626',
+          leafColor: '#2E7D5B',
+          centerColor: '#FDE68A',
+          title: 'Biology',
+          topics: ['Chapter 11', 'Chapter 14', 'Chapter 16', 'Chapter 17', 'Chapter 19', 'Chapter 22']
+        },
+        {
+          id: 'sociology',
+          icon: '👥',
+          plantStyle: 'amber-bell',
+          plantColor: '#EA580C',
+          leafColor: '#4D7C52',
+          centerColor: '#FEF08A',
+          title: 'Sociology',
+          topics: [
+            'Chapter 1', 'Chapter 2', 'Chapter 3', 'Chapter 4',
+            'Chapter 5', 'Chapter 6', 'Chapter 7', 'Chapter 8',
+            'Chapter 9', 'Chapter 10', 'Chapter 11', 'Chapter 12'
+          ]
+        },
+        {
+          id: 'basic',
+          icon: '🩺',
+          plantStyle: 'teal-blossom',
+          plantColor: '#0D9488',
+          leafColor: '#2F6F5E',
+          centerColor: '#FDE047',
+          title: 'Basic Nursing',
+          topics: [
+            'Chapter 1', 'Chapter 2', 'Chapter 3', 'Chapter 4',
+            'Chapter 5', 'Chapter 6', 'Chapter 7', 'Chapter 8',
+            'Chapter 9', 'Chapter 10', 'Chapter 11'
+          ]
+        }
+      ];
+
+      const PLANT_PALETTE_CHOICES = [
+        { plantStyle: 'lavender-spike', plantColor: '#2563EB', leafColor: '#15803D', centerColor: '#FBBF24' },
+        { plantStyle: 'emerald-fern', plantColor: '#059669', leafColor: '#047857', centerColor: '#A7F3D0' },
+        { plantStyle: 'sun-daisy', plantColor: '#D97706', leafColor: '#3F7D4A', centerColor: '#78350F' },
+        { plantStyle: 'coral-tulip', plantColor: '#DC2626', leafColor: '#2E7D5B', centerColor: '#FDE68A' },
+        { plantStyle: 'amber-bell', plantColor: '#EA580C', leafColor: '#4D7C52', centerColor: '#FEF08A' },
+        { plantStyle: 'teal-blossom', plantColor: '#0D9488', leafColor: '#2F6F5E', centerColor: '#FDE047' },
+        { plantStyle: 'blossom-bud', plantColor: '#DB2777', leafColor: '#2F855A', centerColor: '#FDE047' }
+      ];
+
+      const ENERGY_STAGES = [
+        {
+          id: 'quiet-start',
+          icon: '🌱',
+          label: 'بداية هادئه',
+          minScore: 0,
+          barColorLight: '#8DA98B',
+          barColorDark: '#7C9E82',
+          guidance: 'بداية هادئه: نبدأ اليوم بطمأنينة وخطوات بسيطة؛ تحديد فصل أو إتمام جلسة يرفعكِ نحو متزن ثم متألق.'
+        },
+        {
+          id: 'balanced',
+          icon: '🌿',
+          label: 'متزن',
+          minScore: 18,
+          barColorLight: '#7E9F79',
+          barColorDark: '#8FB093',
+          guidance: 'متزن: إيقاعكِ اليوم ثابت ومتوازن بين الفهم والتركيز؛ استمري بهدوء لتصلي إلى متألق.'
+        },
+        {
+          id: 'radiant',
+          icon: '✨',
+          label: 'متألق',
+          minScore: 45,
+          barColorLight: '#689166',
+          barColorDark: '#9BC0A0',
+          guidance: 'متألق: تألق واضح في إنجاز اليوم وجلساته؛ حضوركِ الدراسي متماسك ومثمر.'
+        },
+        {
+          id: 'flourishing',
+          icon: '🌸',
+          label: 'مزدهر',
+          minScore: 70,
+          barColorLight: '#588257',
+          barColorDark: '#AECFB2',
+          guidance: 'مزدهر: حصيلة اليوم ثرية وملموسة؛ حافظي على هذا النفس الهادئ مع مراجعة خفيفة.'
+        },
+        {
+          id: 'peak',
+          icon: '🌺',
+          label: 'في القمة',
+          minScore: 90,
+          barColorLight: '#D4AF5A',
+          barColorDark: '#E2BE6B',
+          guidance: 'في القمة: يوم استثنائي من الإنجاز والاتزان؛ اختمي يومكِ بفخر وراحة بال.'
+        }
+      ];
+
+      const FIXED_LIBRARY_LINKS = {
+        q1: 'https://docs.google.com/document/d/1LhxkzXf6XCRu5Lo1SIi7sqh-6g-juwjXRqu4l_Mpac4/edit?usp=drivesdk',
+        q2: 'https://docs.google.com/document/d/1dDNThxOL_N1Pl-KFUw6QLYgmQwZv96LEh9V_39ab0DE/edit?usp=drivesdk',
+        sociology: 'https://drive.google.com/drive/folders/1Y9UKclK9vXm644rKwqyx6ZP-Hyk3RKfI',
+        basic: 'https://drive.google.com/drive/folders/1By0nOzEg_cUbF7LuMBRZ9NxwIBfry2b3'
+      };
+
+      const LIBRARY_CARD_META = {
+        q1: {
+          id: 'q1',
+          group: 'english',
+          badge: 'Q1 Medical terminology',
+          title: 'Q1 Medical terminology',
+          subtitle: 'الملف الأول للإنجليزي — المصطلحات الطبية الأساسية',
+          openLabel: 'فتح الملف ↗'
+        },
+        q2: {
+          id: 'q2',
+          group: 'english',
+          badge: 'Q2 Medical terminology',
+          title: 'Q2 Medical terminology',
+          subtitle: 'الملف الثاني للإنجليزي — المصطلحات الطبية المتقدمة',
+          openLabel: 'فتح الملف ↗'
+        },
+        sociology: {
+          id: 'sociology',
+          group: 'subjects',
+          icon: '👥',
+          title: 'رابط علم الاجتماع',
+          subtitle: 'مجلد Google Drive لمادة علم الاجتماع',
+          openLabel: 'فتح ↗'
+        },
+        basic: {
+          id: 'basic',
+          group: 'subjects',
+          icon: '🩺',
+          title: 'رابط المفاهيم',
+          subtitle: 'مجلد Google Drive لمادة المفاهيم',
+          openLabel: 'فتح ↗'
+        }
+      };
+
+      const DHIKR_LIST = [
+        'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+        'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',
+        'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ',
+        'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ',
+        'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ',
+        'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ',
+        'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',
+        'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا',
+        'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا',
+        'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+        'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',
+        'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',
+        'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ',
+        'أَسْتَغْفِرُ اللَّهُ وَأَتُوبُ إِلَيْهِ'
+      ];
+
+      /* =================================================================
+         SAFE STORAGE HELPERS WITH TRY/CATCH GUARDS
+         ================================================================= */
+      const STORAGE_KEYS = {
+        THEME: 'carebloom_theme',
+        TAB: 'carebloom_tab',
+        EXAMS: 'carebloom_exams',
+        SUBJECTS: 'carebloom_subjects_v2',
+        CHECKED: 'carebloom_checked_v2',
+        DAILY_LOG: 'carebloom_daily_energy_log_v2',
+        WATER_QURAN_DAILY: 'carebloom_water_quran_daily_v1',
+        BEST_RECORDS: 'carebloom_best_records_v1',
+        COLLAPSED: 'carebloom_collapsed_v2',
+        TIMER_MINS: 'carebloom_timer_mins',
+        TIMER_SUB: 'carebloom_timer_sub_v2',
+        SIM_DATE: 'carebloom_sim_date',
+        SESSIONS: 'carebloom_sessions_v2',
+        PERIODIC_REMINDERS: 'carebloom_periodic_reminders_enabled',
+        LAST_DHIKR: 'carebloom_last_dhikr',
+        LAST_HOURLY_DHIKR: 'carebloom_last_hourly_dhikr',
+        LAST_45M_REMINDER: 'carebloom_last_45m_reminder'
+      };
+
+      const memoryFallback = new Map();
+
+      function readStorageString(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (_) {
+          return memoryFallback.has(key) ? memoryFallback.get(key) : fallback;
+        }
+      }
+
+      function writeStorageString(key, value) {
+        try {
+          window.localStorage.setItem(key, String(value));
+        } catch (_) {
+          memoryFallback.set(key, String(value));
+        }
+      }
+
+      function readStorageJson(key, fallback) {
+        try {
+          const raw = readStorageString(key, null);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeStorageJson(key, value) {
+        try {
+          writeStorageString(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function getLocalDayKey(dateObj) {
+        try {
+          const dt = dateObj instanceof Date ? dateObj : new Date();
+          const y = dt.getFullYear();
+          const m = String(dt.getMonth() + 1).padStart(2, '0');
+          const d = String(dt.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        } catch (_) {
+          return '2026-12-05';
+        }
+      }
+
+      function createEmptyDailyLog(dateKey) {
+        return {
+          dateKey: dateKey || getLocalDayKey(new Date()),
+          checkedToday: {},
+          sessionsToday: []
+        };
+      }
+
+      function normalizeDailyLog(rawLog) {
+        const todayKey = getLocalDayKey(new Date());
+        if (!rawLog || typeof rawLog !== 'object' || rawLog.dateKey !== todayKey) {
+          const fresh = createEmptyDailyLog(todayKey);
+          writeStorageJson(STORAGE_KEYS.DAILY_LOG, fresh);
+          return fresh;
+        }
+        return {
+          dateKey: todayKey,
+          checkedToday:
+            rawLog.checkedToday && typeof rawLog.checkedToday === 'object' ? rawLog.checkedToday : {},
+          sessionsToday: Array.isArray(rawLog.sessionsToday) ? rawLog.sessionsToday : []
+        };
+      }
+
+      function createEmptyWaterQuranDaily(dateKey) {
+        return {
+          dateKey: dateKey || getLocalDayKey(new Date()),
+          water: 0,
+          quran: 0
+        };
+      }
+
+      function normalizeWaterQuranDaily(raw) {
+        const todayKey = getLocalDayKey(new Date());
+        if (!raw || typeof raw !== 'object' || raw.dateKey !== todayKey) {
+          const fresh = createEmptyWaterQuranDaily(todayKey);
+          writeStorageJson(STORAGE_KEYS.WATER_QURAN_DAILY, fresh);
+          return fresh;
+        }
+        return {
+          dateKey: todayKey,
+          water: Math.max(0, parseInt(raw.water, 10) || 0),
+          quran: Math.max(0, parseInt(raw.quran, 10) || 0)
+        };
+      }
+
+      function normalizeBestRecords(raw) {
+        const fallback = {
+          maxMinutes: 0,
+          maxPlants: 0,
+          maxWater: 0,
+          maxQuran: 0
+        };
+        if (!raw || typeof raw !== 'object') return fallback;
+        return {
+          maxMinutes: Math.max(0, parseInt(raw.maxMinutes, 10) || 0),
+          maxPlants: Math.max(0, parseInt(raw.maxPlants, 10) || 0),
+          maxWater: Math.max(0, parseInt(raw.maxWater, 10) || 0),
+          maxQuran: Math.max(0, parseInt(raw.maxQuran, 10) || 0)
+        };
+      }
+
+      function cloneDefaultSubjects() {
+        return DEFAULT_SUBJECTS.map((s) => ({
+          ...s,
+          topics: s.topics.slice()
+        }));
+      }
+
+      const savedExams = readStorageJson(STORAGE_KEYS.EXAMS, DEFAULT_EXAMS);
+      const savedSubjects = readStorageJson(STORAGE_KEYS.SUBJECTS, null);
+      const savedSessions = readStorageJson(STORAGE_KEYS.SESSIONS, []);
+      const savedDailyLog = readStorageJson(STORAGE_KEYS.DAILY_LOG, null);
+      const savedWaterQuran = readStorageJson(STORAGE_KEYS.WATER_QURAN_DAILY, null);
+      const savedBestRecords = readStorageJson(STORAGE_KEYS.BEST_RECORDS, null);
+      const savedTimerMins = parseInt(readStorageString(STORAGE_KEYS.TIMER_MINS, '25'), 10);
+
+      const state = {
+        theme: readStorageString(STORAGE_KEYS.THEME, 'light') === 'dark' ? 'dark' : 'light',
+        activeTab: readStorageString(STORAGE_KEYS.TAB, 'home'),
+        exams: Array.isArray(savedExams) && savedExams.length ? savedExams : DEFAULT_EXAMS.slice(),
+        subjects:
+          Array.isArray(savedSubjects) && savedSubjects.length
+            ? savedSubjects
+            : cloneDefaultSubjects(),
+        checked: readStorageJson(STORAGE_KEYS.CHECKED, {}),
+        dailyLog: normalizeDailyLog(savedDailyLog),
+        waterQuran: normalizeWaterQuranDaily(savedWaterQuran),
+        bestRecords: normalizeBestRecords(savedBestRecords),
+        periodicRemindersEnabled: readStorageString(STORAGE_KEYS.PERIODIC_REMINDERS, 'true') !== 'false',
+        collapsed: readStorageJson(STORAGE_KEYS.COLLAPSED, {}),
+        timerMinutes:
+          Number.isFinite(savedTimerMins) && savedTimerMins >= 1 && savedTimerMins <= 360
+            ? savedTimerMins
+            : 25,
+        timerSubject: readStorageString(STORAGE_KEYS.TIMER_SUB, 'english'),
+        simDate: readStorageString(STORAGE_KEYS.SIM_DATE, ''),
+        sessions: Array.isArray(savedSessions) ? savedSessions : [],
+        selectedSessionId: null,
+        bloomPreviewPct: null
+      };
+
+      let timerRunning = false;
+      let timerRemainingMs = state.timerMinutes * 60 * 1000;
+      let timerEndMs = null;
+      let timerIntervalId = null;
+      let reminderIntervalId = null;
+      let audioContext = null;
+      let sessionCompletionLock = false;
+      let toastTimeoutId = null;
+
+      const ONE_HOUR_MS = 60 * 60 * 1000;
+      const FORTY_FIVE_MIN_MS = 45 * 60 * 1000;
+
+      let lastHourlyDhikrMs = parseInt(
+        readStorageString(STORAGE_KEYS.LAST_HOURLY_DHIKR, String(Date.now())),
+        10
+      ) || Date.now();
+      let lastFortyFiveMinReminderMs = parseInt(
+        readStorageString(STORAGE_KEYS.LAST_45M_REMINDER, String(Date.now())),
+        10
+      ) || Date.now();
+
+      function syncDailyLogToCurrentDay() {
+        try {
+          const todayKey = getLocalDayKey(new Date());
+          if (!state.dailyLog || state.dailyLog.dateKey !== todayKey) {
+            state.dailyLog = createEmptyDailyLog(todayKey);
+            writeStorageJson(STORAGE_KEYS.DAILY_LOG, state.dailyLog);
+          }
+          if (!state.waterQuran || state.waterQuran.dateKey !== todayKey) {
+            state.waterQuran = createEmptyWaterQuranDaily(todayKey);
+            writeStorageJson(STORAGE_KEYS.WATER_QURAN_DAILY, state.waterQuran);
+          }
+          return state.dailyLog;
+        } catch (_) {
+          return createEmptyDailyLog(getLocalDayKey(new Date()));
+        }
+      }
+
+      function syncBestRecordsWithCurrentState() {
+        try {
+          syncDailyLogToCurrentDay();
+          const byDay = {};
+          state.sessions.forEach((sess) => {
+            if (!sess) return;
+            const dk = sess.dateKey || getLocalDayKey(new Date(sess.completedAt || Date.now()));
+            if (!byDay[dk]) byDay[dk] = { minutes: 0, plants: 0 };
+            byDay[dk].minutes += Number(sess.minutes) || 0;
+            byDay[dk].plants += 1;
+          });
+
+          let peakMinutes = state.bestRecords.maxMinutes || 0;
+          let peakPlants = state.bestRecords.maxPlants || 0;
+          Object.keys(byDay).forEach((dk) => {
+            if (byDay[dk].minutes > peakMinutes) peakMinutes = byDay[dk].minutes;
+            if (byDay[dk].plants > peakPlants) peakPlants = byDay[dk].plants;
+          });
+
+          const currentWater = Math.max(0, Number(state.waterQuran.water) || 0);
+          const currentQuran = Math.max(0, Number(state.waterQuran.quran) || 0);
+          const peakWater = Math.max(state.bestRecords.maxWater || 0, currentWater);
+          const peakQuran = Math.max(state.bestRecords.maxQuran || 0, currentQuran);
+
+          state.bestRecords = {
+            maxMinutes: peakMinutes,
+            maxPlants: peakPlants,
+            maxWater: peakWater,
+            maxQuran: peakQuran
+          };
+          writeStorageJson(STORAGE_KEYS.BEST_RECORDS, state.bestRecords);
+        } catch (_) {}
+      }
+
+      function saveSubjectsList() {
+        writeStorageJson(STORAGE_KEYS.SUBJECTS, state.subjects);
+      }
+
+      /* =================================================================
+         SUBJECT COMPLETION & PROGRESS BAR COLORS
+         ================================================================= */
+      function getSubjectCompletion(subject) {
+        const total = Array.isArray(subject.topics) ? subject.topics.length : 0;
+        let done = 0;
+        for (let i = 0; i < total; i += 1) {
+          if (state.checked[`${subject.id}_${i}`]) done += 1;
+        }
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const isComplete = total > 0 && done >= total;
+        return { done, total, pct, isComplete };
+      }
+
+      function getSubjectProgressBarColor(done, total) {
+        const isDark = state.theme === 'dark';
+        if (!total || done <= 0) {
+          return isDark ? '#4B5B4E' : '#DCE5DA';
+        }
+        if (done >= total) {
+          return isDark ? '#E2BE6B' : '#E5C46E';
+        }
+        const ratio = Math.max(0, Math.min(1, done / total));
+        if (isDark) {
+          return lerpHexColor('#6E9377', '#D6B466', ratio);
+        }
+        return lerpHexColor('#9CC09B', '#DFBE69', ratio);
+      }
+
+      /* =================================================================
+         SINGLE-DAY AUTOMATIC ENERGY ("⚡ طاقتي اليوم")
+         ================================================================= */
+      function computeTodayEnergy() {
+        const daily = syncDailyLogToCurrentDay();
+        const checkedMap = daily.checkedToday || {};
+        const sessionsToday = Array.isArray(daily.sessionsToday) ? daily.sessionsToday : [];
+
+        const chaptersDoneToday = Object.keys(checkedMap).filter((k) => Boolean(checkedMap[k])).length;
+
+        let completedSubjectsToday = 0;
+        state.subjects.forEach((sub) => {
+          const total = Array.isArray(sub.topics) ? sub.topics.length : 0;
+          if (total <= 0) return;
+          let subCheckedToday = 0;
+          for (let i = 0; i < total; i += 1) {
+            if (checkedMap[`${sub.id}_${i}`]) subCheckedToday += 1;
+          }
+          if (subCheckedToday >= total) completedSubjectsToday += 1;
+        });
+
+        const sessionMinutesToday = sessionsToday.reduce(
+          (sum, s) => sum + (Number(s && s.minutes) || 0),
+          0
+        );
+        const sessionsCountToday = sessionsToday.length;
+
+        // Weighted automatic score for today (0..100%)
+        const rawScore =
+          chaptersDoneToday * 14 +
+          completedSubjectsToday * 25 +
+          sessionMinutesToday * 1.15 +
+          sessionsCountToday * 6;
+        const score = Math.max(0, Math.min(100, Math.round(rawScore)));
+
+        let stage = ENERGY_STAGES[0];
+        for (let i = 0; i < ENERGY_STAGES.length; i += 1) {
+          if (score >= ENERGY_STAGES[i].minScore) {
+            stage = ENERGY_STAGES[i];
+          }
+        }
+
+        return {
+          score,
+          stage,
+          chaptersDoneToday,
+          completedSubjectsToday,
+          sessionMinutesToday,
+          sessionsCountToday
+        };
+      }
+
+      function renderEnergyCard() {
+        try {
+          const info = computeTodayEnergy();
+          const badgeEl = document.getElementById('energy-status-badge');
+          const iconEl = document.getElementById('energy-tier-icon');
+          const titleEl = document.getElementById('energy-tier-title');
+          const breakdownEl = document.getElementById('energy-breakdown-text');
+          const pctPillEl = document.getElementById('energy-percent-pill');
+          const barEl = document.getElementById('energy-progress-bar');
+          const noteEl = document.getElementById('energy-guidance-note');
+
+          if (badgeEl) badgeEl.textContent = `${info.stage.icon} ${info.stage.label}`;
+          if (iconEl) iconEl.textContent = info.stage.icon;
+          if (titleEl) titleEl.textContent = info.stage.label;
+          if (breakdownEl) {
+            breakdownEl.textContent = `${info.chaptersDoneToday} فصل اليوم • ${info.completedSubjectsToday} مادة مكتملة اليوم • ${info.sessionMinutesToday} د جلسات اليوم (${info.sessionsCountToday} جلسة)`;
+          }
+          if (pctPillEl) pctPillEl.textContent = `${info.score}%`;
+          if (barEl) {
+            barEl.style.width = `${info.score}%`;
+            barEl.style.backgroundColor =
+              state.theme === 'dark' ? info.stage.barColorDark : info.stage.barColorLight;
+          }
+          if (noteEl) noteEl.textContent = info.stage.guidance;
+        } catch (_) {}
+      }
+
+      function toggleTopicChecked(subjectId, topicIdx) {
+        try {
+          const key = `${subjectId}_${topicIdx}`;
+          const nextVal = !state.checked[key];
+          if (nextVal) {
+            state.checked[key] = true;
+          } else {
+            delete state.checked[key];
+          }
+          writeStorageJson(STORAGE_KEYS.CHECKED, state.checked);
+
+          const daily = syncDailyLogToCurrentDay();
+          if (nextVal) {
+            daily.checkedToday[key] = true;
+          } else {
+            delete daily.checkedToday[key];
+          }
+          writeStorageJson(STORAGE_KEYS.DAILY_LOG, daily);
+
+          renderStudyTab();
+          renderEnergyCard();
+          renderCareBloomTab();
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         REMINDERS, COMPLETION CHIME & TOAST
+         ================================================================= */
+      function pickNextDhikr() {
+        try {
+          const lastUsed = readStorageString(STORAGE_KEYS.LAST_DHIKR, '');
+          const candidates = DHIKR_LIST.filter((d) => d !== lastUsed);
+          const pool = candidates.length ? candidates : DHIKR_LIST;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          writeStorageString(STORAGE_KEYS.LAST_DHIKR, chosen);
+          return chosen;
+        } catch (_) {
+          return DHIKR_LIST[0];
+        }
+      }
+
+      function openReminderModal(mode, subjectTitle, minutesDone) {
+        try {
+          const modal = document.getElementById('reminder-modal');
+          const iconEl = document.getElementById('reminder-modal-icon');
+          const titleEl = document.getElementById('reminder-modal-title');
+          const subEl = document.getElementById('reminder-modal-subtitle');
+          const dhikrEl = document.getElementById('reminder-dhikr-text');
+          const studyNoteEl = document.getElementById('reminder-study-note');
+          const sessionPromptsEl = document.getElementById('reminder-session-prompts');
+
+          if (!modal) return;
+          if (dhikrEl) dhikrEl.textContent = pickNextDhikr();
+
+          if (sessionPromptsEl) {
+            sessionPromptsEl.classList.toggle('hidden', mode !== 'session-complete');
+          }
+
+          if (mode === 'session-complete') {
+            if (iconEl) iconEl.textContent = '🌿';
+            if (titleEl) titleEl.textContent = 'أحسنتِ! اكتملت جلسة المذاكرة';
+            if (subEl) {
+              subEl.textContent = `تمت إضافة ${minutesDone} دقيقة لمادة ${subjectTitle} وزراعة نبتة في الحديقة`;
+            }
+            if (studyNoteEl) studyNoteEl.classList.add('hidden');
+          } else if (mode === 'study-45m') {
+            if (iconEl) iconEl.textContent = '📖';
+            if (titleEl) titleEl.textContent = 'تذكير مراجعة المذاكرة';
+            if (subEl) subEl.textContent = 'مرت ٤٥ دقيقة — خذي نفسًا هادئًا وراجعي ما ذاكرتِ';
+            if (studyNoteEl) studyNoteEl.classList.remove('hidden');
+          } else {
+            if (iconEl) iconEl.textContent = '🤍';
+            if (titleEl) titleEl.textContent = 'تذكير بالذكر';
+            if (subEl) subEl.textContent = 'تذكير كل ساعة • اذكر الله يذكرك 🌸';
+            if (studyNoteEl) studyNoteEl.classList.add('hidden');
+          }
+
+          modal.classList.remove('hidden');
+        } catch (_) {}
+      }
+
+      function closeReminderModal() {
+        try {
+          const modal = document.getElementById('reminder-modal');
+          const sessionPromptsEl = document.getElementById('reminder-session-prompts');
+          if (sessionPromptsEl) sessionPromptsEl.classList.add('hidden');
+          if (modal) modal.classList.add('hidden');
+        } catch (_) {}
+      }
+
+      function showToast(message) {
+        try {
+          const toast = document.getElementById('cb-toast');
+          const msgEl = document.getElementById('cb-toast-message');
+          if (!toast || !msgEl) return;
+          msgEl.textContent = message;
+          toast.classList.add('is-visible');
+          if (toastTimeoutId) clearTimeout(toastTimeoutId);
+          toastTimeoutId = setTimeout(() => {
+            toast.classList.remove('is-visible');
+          }, 3600);
+        } catch (_) {}
+      }
+
+      function runReminderCheck() {
+        try {
+          if (!state.periodicRemindersEnabled) return;
+          const now = Date.now();
+          const modal = document.getElementById('reminder-modal');
+          const modalOpen = modal && !modal.classList.contains('hidden');
+
+          if (now - lastHourlyDhikrMs >= ONE_HOUR_MS) {
+            lastHourlyDhikrMs = now;
+            writeStorageString(STORAGE_KEYS.LAST_HOURLY_DHIKR, String(now));
+            if (!modalOpen) {
+              openReminderModal('hourly-dhikr');
+            } else {
+              showToast(`🤍 ${pickNextDhikr()}`);
+            }
+            return;
+          }
+
+          if (timerRunning && now - lastFortyFiveMinReminderMs >= FORTY_FIVE_MIN_MS) {
+            lastFortyFiveMinReminderMs = now;
+            writeStorageString(STORAGE_KEYS.LAST_45M_REMINDER, String(now));
+            if (!modalOpen) {
+              openReminderModal('study-45m');
+            } else {
+              showToast('📖 مرت ٤٥ دقيقة — خذي نفسًا هادئًا وراجعي ما ذاكرتِ');
+            }
+          }
+        } catch (_) {}
+      }
+
+      function hideToast() {
+        try {
+          const toast = document.getElementById('cb-toast');
+          if (toast) toast.classList.remove('is-visible');
+        } catch (_) {}
+      }
+
+      function playCompletionSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!audioContext) audioContext = new AudioCtx();
+          if (audioContext.state === 'suspended') {
+            audioContext.resume();
+          }
+          const now = audioContext.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.13);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.13 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.13 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start(now + idx * 0.13);
+            osc.stop(now + idx * 0.13 + 0.48);
+          });
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function copyTextSafely(textToCopy) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(textToCopy).catch(() => {});
+          }
+        } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = textToCopy;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         THEME, NAVIGATION, REMINDERS & OFFLINE PWA SETUP
+         ================================================================= */
+      function applyTheme(themeName) {
+        try {
+          const isDark = themeName === 'dark';
+          state.theme = isDark ? 'dark' : 'light';
+          document.documentElement.classList.toggle('dark', isDark);
+
+          const iconEl = document.getElementById('theme-icon');
+          const labelEl = document.getElementById('theme-label');
+          const metaTheme = document.getElementById('meta-theme-color');
+
+          if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+          if (labelEl) labelEl.textContent = isDark ? 'نهاري' : 'ليلي';
+          if (metaTheme) metaTheme.setAttribute('content', isDark ? '#181D19' : '#FAF8F4');
+
+          writeStorageString(STORAGE_KEYS.THEME, state.theme);
+          renderCountdown();
+          renderStudyTab();
+          renderWaterQuranTracker();
+          renderEnergyCard();
+          renderGardenTab();
+          renderCareBloomTab();
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      }
+
+      function renderPeriodicRemindersButton() {
+        try {
+          const iconEl = document.getElementById('periodic-bell-icon');
+          const labelEl = document.getElementById('periodic-bell-label');
+          if (iconEl) iconEl.textContent = state.periodicRemindersEnabled ? '🔔' : '🔕';
+          if (labelEl) {
+            labelEl.textContent = state.periodicRemindersEnabled
+              ? 'التنبيهات مفعلة'
+              : 'التنبيهات متوقفة';
+          }
+        } catch (_) {}
+      }
+
+      function togglePeriodicReminders() {
+        try {
+          state.periodicRemindersEnabled = !state.periodicRemindersEnabled;
+          writeStorageString(STORAGE_KEYS.PERIODIC_REMINDERS, String(state.periodicRemindersEnabled));
+          if (state.periodicRemindersEnabled) {
+            const now = Date.now();
+            lastHourlyDhikrMs = now;
+            lastFortyFiveMinReminderMs = now;
+            writeStorageString(STORAGE_KEYS.LAST_HOURLY_DHIKR, String(lastHourlyDhikrMs));
+            writeStorageString(STORAGE_KEYS.LAST_45M_REMINDER, String(lastFortyFiveMinReminderMs));
+            renderPeriodicRemindersButton();
+            showToast('تم تفعيل التنبيهات الدورية');
+          } else {
+            renderPeriodicRemindersButton();
+            showToast('تم إيقاف التنبيهات الدورية');
+          }
+        } catch (_) {}
+      }
+
+      function switchTab(tabId) {
+        try {
+          const validTabs = ['home', 'study', 'garden', 'library', 'carebloom'];
+          const target = validTabs.includes(tabId) ? tabId : 'home';
+          state.activeTab = target;
+          writeStorageString(STORAGE_KEYS.TAB, target);
+
+          document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+          });
+
+          document.querySelectorAll('[data-nav-tab]').forEach((btn) => {
+            const active = btn.getAttribute('data-nav-tab') === target;
+            btn.style.backgroundColor = active ? 'var(--btn-bg)' : 'transparent';
+            btn.style.color = active ? 'var(--btn-text)' : 'var(--text-secondary)';
+          });
+
+          if (target === 'home') {
+            syncDailyLogToCurrentDay();
+            renderCountdown();
+            renderWaterQuranTracker();
+            renderEnergyCard();
+          }
+          if (target === 'study') renderStudyTab();
+          if (target === 'garden') renderGardenTab();
+          if (target === 'library') renderLibraryTab();
+          if (target === 'carebloom') renderCareBloomTab();
+        } catch (_) {}
+      }
+
+      function setupPwaSafely() {
+        try {
+          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+            const manifestObj = {
+              name: 'CareBloom — من المعرفة إلى الإزهار',
+              short_name: 'CareBloom',
+              lang: 'ar',
+              dir: 'rtl',
+              start_url: '.',
+              display: 'standalone',
+              background_color: '#FAF8F4',
+              theme_color: '#7E9F79'
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestUrl = URL.createObjectURL(blob);
+            const linkEl = document.createElement('link');
+            linkEl.rel = 'manifest';
+            linkEl.href = manifestUrl;
+            document.head.appendChild(linkEl);
+          }
+        } catch (_) {}
+
+        try {
+          if (
+            'serviceWorker' in navigator &&
+            typeof Blob !== 'undefined' &&
+            typeof URL !== 'undefined' &&
+            URL.createObjectURL &&
+            (window.location.protocol === 'https:' || window.location.hostname === 'localhost')
+          ) {
+            const swCode = `
+              self.addEventListener('install', function (event) {
+                self.skipWaiting();
+              });
+              self.addEventListener('activate', function (event) {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', function (event) {
+                event.respondWith(
+                  fetch(event.request).catch(function () {
+                    return caches.match(event.request);
+                  })
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(function () {});
+          }
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         GREGORIAN DATES & COUNTDOWN (SMOOTH GRADIENT TO #DC2626 AT <= 1 DAY)
+         ================================================================= */
+      function getReferenceDate() {
+        if (state.simDate && /^\d{4}-\d{2}-\d{2}$/.test(state.simDate)) {
+          const parts = state.simDate.split('-').map(Number);
+          return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+        }
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      }
+
+      function parseExamDate(isoStr) {
+        const parts = String(isoStr).split('-').map(Number);
+        return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1, 0, 0, 0, 0);
+      }
+
+      function formatCleanDateArabic(dateObj) {
+        const arabicMonths = [
+          'يناير',
+          'فبراير',
+          'مارس',
+          'أبريل',
+          'مايو',
+          'يونيو',
+          'يوليو',
+          'أغسطس',
+          'سبتمبر',
+          'أكتوبر',
+          'نوفمبر',
+          'ديسمبر'
+        ];
+        const arabicWeekdays = [
+          'الأحد',
+          'الإثنين',
+          'الثلاثاء',
+          'الأربعاء',
+          'الخميس',
+          'الجمعة',
+          'السبت'
+        ];
+        const weekdayName = arabicWeekdays[dateObj.getDay()] || '';
+        const dayNum = dateObj.getDate();
+        const monthName = arabicMonths[dateObj.getMonth()] || '';
+        const yearNum = dateObj.getFullYear();
+        return `${weekdayName}، ${dayNum} ${monthName} ${yearNum}`;
+      }
+
+      function getDiffDays(refDate, examDate) {
+        const msPerDay = 24 * 60 * 60 * 1000;
+        return Math.round((examDate.getTime() - refDate.getTime()) / msPerDay);
+      }
+
+      function lerpChannel(a, b, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        return Math.round(a + (b - a) * clamped);
+      }
+
+      function lerpHexColor(hexA, hexB, t) {
+        const cleanA = hexA.replace('#', '');
+        const cleanB = hexB.replace('#', '');
+        const rA = parseInt(cleanA.slice(0, 2), 16);
+        const gA = parseInt(cleanA.slice(2, 4), 16);
+        const bA = parseInt(cleanA.slice(4, 6), 16);
+        const rB = parseInt(cleanB.slice(0, 2), 16);
+        const gB = parseInt(cleanB.slice(2, 4), 16);
+        const bB = parseInt(cleanB.slice(4, 6), 16);
+        const r = lerpChannel(rA, rB, t);
+        const g = lerpChannel(gA, gB, t);
+        const b = lerpChannel(bA, bB, t);
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      function getNearestExamDayCountColor(diffDays) {
+        const isDark = state.theme === 'dark';
+        const neutralHex = isDark ? '#F1F5F2' : '#1E293B';
+        const greenHex = isDark ? '#4ADE80' : '#15803D';
+        const yellowHex = isDark ? '#FACC15' : '#CA8A04';
+        const orangeHex = isDark ? '#FB923C' : '#EA580C';
+        const brightRedHex = '#dc2626';
+
+        if (diffDays <= 1) return brightRedHex;
+        if (diffDays <= 4) {
+          const t = (4 - diffDays) / 3;
+          return lerpHexColor(orangeHex, brightRedHex, t);
+        }
+        if (diffDays <= 8) {
+          const t = (8 - diffDays) / 4;
+          return lerpHexColor(yellowHex, orangeHex, t);
+        }
+        if (diffDays <= 14) {
+          const t = (14 - diffDays) / 6;
+          return lerpHexColor(greenHex, yellowHex, t);
+        }
+        if (diffDays <= 24) {
+          const t = (24 - diffDays) / 10;
+          return lerpHexColor(neutralHex, greenHex, t);
+        }
+        return neutralHex;
+      }
+
+      function getExamRowUrgencyStyle(diffDays, isCompleted) {
+        const isDark = state.theme === 'dark';
+        if (isCompleted) {
+          return {
+            bg: 'var(--bg-card-subtle)',
+            border: 'var(--border-card)',
+            badgeBg: 'var(--accent-soft)',
+            badgeColor: 'var(--accent-ink)'
+          };
+        }
+        if (diffDays <= 1) {
+          return {
+            bg: isDark ? 'rgba(153, 27, 27, 0.36)' : 'rgba(254, 226, 226, 0.96)',
+            border: '#dc2626',
+            badgeBg: isDark ? 'rgba(220, 38, 38, 0.38)' : '#FEE2E2',
+            badgeColor: '#dc2626'
+          };
+        }
+        if (diffDays <= 3) {
+          return {
+            bg: isDark ? 'rgba(154, 52, 18, 0.30)' : 'rgba(255, 237, 213, 0.92)',
+            border: isDark ? '#FB923C' : '#EA580C',
+            badgeBg: isDark ? 'rgba(234, 88, 12, 0.32)' : '#FFEDD5',
+            badgeColor: isDark ? '#FDBA74' : '#C2410C'
+          };
+        }
+        return {
+          bg: 'var(--bg-card-subtle)',
+          border: 'var(--border-card)',
+          badgeBg: 'var(--bg-card)',
+          badgeColor: 'var(--text-primary)'
+        };
+      }
+
+      function renderCountdown() {
+        try {
+          const refDate = getReferenceDate();
+          const cleanTodayText = formatCleanDateArabic(refDate);
+
+          const subDateEl = document.getElementById('countdown-today-gregorian');
+          const simInput = document.getElementById('sim-date-input');
+          const resetSimBtn = document.getElementById('reset-sim-date-btn');
+
+          if (subDateEl) subDateEl.textContent = `التاريخ المعتمد: ${cleanTodayText}`;
+          if (simInput) {
+            const realTodayIso = getLocalDayKey(new Date());
+            simInput.value = state.simDate || realTodayIso;
+          }
+          if (resetSimBtn) {
+            resetSimBtn.classList.toggle('hidden', !state.simDate);
+          }
+
+          const enriched = state.exams
+            .map((ex) => {
+              const dt = parseExamDate(ex.date);
+              const diffDays = getDiffDays(refDate, dt);
+              const isCompleted = Boolean(ex.done) || diffDays < 0;
+              return {
+                ...ex,
+                dateObj: dt,
+                diffDays,
+                isCompleted
+              };
+            })
+            .sort((a, b) => a.dateObj.getTime() - b.dateObj.getTime());
+
+          const spotlightBox = document.getElementById('spotlight-exam-box');
+          const spotlightTitle = document.getElementById('spotlight-exam-title');
+          const spotlightDays = document.getElementById('spotlight-exam-days');
+          const spotlightUnit = document.getElementById('spotlight-exam-unit');
+          const spotlightDate = document.getElementById('spotlight-exam-date');
+
+          const upcomingIncomplete = enriched.filter((item) => !item.isCompleted);
+
+          if (upcomingIncomplete.length > 0) {
+            const nearest = upcomingIncomplete[0];
+            const urgency = getExamRowUrgencyStyle(nearest.diffDays, false);
+            const dayCountColor = getNearestExamDayCountColor(nearest.diffDays);
+
+            if (spotlightBox) {
+              spotlightBox.style.backgroundColor = urgency.bg;
+              spotlightBox.style.borderColor = urgency.border;
+            }
+            if (spotlightTitle) {
+              spotlightTitle.textContent = `${nearest.icon} ${nearest.name}`;
+            }
+            if (spotlightDays) {
+              spotlightDays.textContent = nearest.diffDays === 0 ? 'اليوم' : String(nearest.diffDays);
+              spotlightDays.style.color = dayCountColor;
+            }
+            if (spotlightUnit) {
+              spotlightUnit.textContent = nearest.diffDays === 0 ? 'موعد الاختبار' : 'يومًا متبقيًا';
+              spotlightUnit.style.color = nearest.diffDays <= 1 ? dayCountColor : 'var(--text-secondary)';
+            }
+            if (spotlightDate) {
+              spotlightDate.textContent = `الموعد: ${formatCleanDateArabic(nearest.dateObj)}`;
+            }
+          } else if (enriched.length > 0) {
+            const lastExam = enriched[enriched.length - 1];
+            if (spotlightBox) {
+              spotlightBox.style.backgroundColor = 'var(--accent-soft)';
+              spotlightBox.style.borderColor = 'var(--border-card)';
+            }
+            if (spotlightTitle) {
+              spotlightTitle.innerHTML = `<span>${escapeHtml(lastExam.icon)} ${escapeHtml(lastExam.name)}</span><span class="done-tag-badge">تم الانتهاء ✨</span>`;
+            }
+            if (spotlightDays) {
+              spotlightDays.textContent = '✓';
+              spotlightDays.style.color = 'var(--accent-green)';
+            }
+            if (spotlightUnit) {
+              spotlightUnit.textContent = 'اكتملت جميع الاختبارات المجدولة';
+              spotlightUnit.style.color = 'var(--text-secondary)';
+            }
+            if (spotlightDate) {
+              spotlightDate.textContent = `آخر اختبار: ${formatCleanDateArabic(lastExam.dateObj)}`;
+            }
+          } else {
+            if (spotlightBox) {
+              spotlightBox.style.backgroundColor = 'var(--accent-soft)';
+              spotlightBox.style.borderColor = 'var(--border-card)';
+            }
+            if (spotlightTitle) {
+              spotlightTitle.innerHTML = `<span>لا توجد اختبارات قادمة</span><span class="done-tag-badge">تم الانتهاء ✨</span>`;
+            }
+            if (spotlightDays) {
+              spotlightDays.textContent = '✓';
+              spotlightDays.style.color = 'var(--accent-green)';
+            }
+            if (spotlightUnit) spotlightUnit.textContent = '';
+            if (spotlightDate) spotlightDate.textContent = '';
+          }
+
+          const listContainer = document.getElementById('exam-schedule-container');
+          if (!listContainer) return;
+
+          if (!enriched.length) {
+            listContainer.innerHTML = `<div class="cb-card-subtle cb-subtext" style="text-align: center; font-size: 0.84rem; font-weight: 700;">لا توجد اختبارات في القائمة حاليًا.</div>`;
+            return;
+          }
+
+          listContainer.innerHTML = enriched
+            .map((item) => {
+              const urgency = getExamRowUrgencyStyle(item.diffDays, item.isCompleted);
+              let statusBadgeHtml = '';
+              if (item.isCompleted) {
+                statusBadgeHtml = `<span class="done-tag-badge">تم الانتهاء ✨</span>`;
+              } else if (item.diffDays === 0) {
+                statusBadgeHtml = `<span class="pill-badge" style="background-color: ${urgency.badgeBg}; color: ${urgency.badgeColor};">اليوم</span>`;
+              } else {
+                statusBadgeHtml = `<span class="pill-badge" style="background-color: ${urgency.badgeBg}; color: ${urgency.badgeColor};">باقي ${item.diffDays} يوم</span>`;
+              }
+
+              return `
+                <div class="schedule-row exam-urgency-card" style="background-color: ${urgency.bg}; border: 1.25px solid ${urgency.border};">
+                  <div style="min-width: 0; flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                      <span class="cb-text" style="font-size: 0.9rem; font-weight: 800;">${escapeHtml(item.icon)} ${escapeHtml(item.name)}</span>
+                      ${item.isCompleted ? `<span class="done-tag-badge">تم الانتهاء ✨</span>` : ''}
+                    </div>
+                    <div class="cb-subtext" style="font-size: 0.74rem; margin-top: 0.15rem;">${escapeHtml(formatCleanDateArabic(item.dateObj))}</div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0;">
+                    ${statusBadgeHtml}
+                    <button
+                      type="button"
+                      onclick="toggleExamDone('${escapeHtml(item.id)}')"
+                      class="cb-ghost-btn cb-text"
+                      style="padding: 0.25rem 0.55rem; font-size: 0.72rem;"
+                    >
+                      ${item.isCompleted ? 'إعادة' : 'إتمام'}
+                    </button>
+                    <button
+                      type="button"
+                      onclick="removeExamItem('${escapeHtml(item.id)}')"
+                      class="cb-ghost-btn cb-subtext"
+                      style="padding: 0.25rem 0.5rem; font-size: 0.72rem;"
+                      aria-label="حذف الاختبار"
+                    >✕</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        } catch (_) {}
+      }
+
+      function onSimDateChange(val) {
+        try {
+          const realTodayIso = getLocalDayKey(new Date());
+          if (!val || val === realTodayIso) {
+            state.simDate = '';
+            writeStorageString(STORAGE_KEYS.SIM_DATE, '');
+          } else {
+            state.simDate = val;
+            writeStorageString(STORAGE_KEYS.SIM_DATE, val);
+          }
+          renderCountdown();
+        } catch (_) {}
+      }
+
+      function resetSimDate() {
+        try {
+          state.simDate = '';
+          writeStorageString(STORAGE_KEYS.SIM_DATE, '');
+          renderCountdown();
+        } catch (_) {}
+      }
+
+      function addExamItem() {
+        try {
+          const iconInput = document.getElementById('new-exam-icon');
+          const nameInput = document.getElementById('new-exam-name');
+          const dateInput = document.getElementById('new-exam-date');
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const dateVal = dateInput ? dateInput.value : '';
+          const iconVal = (iconInput && iconInput.value.trim()) ? iconInput.value.trim() : '🩺';
+
+          if (!nameVal || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+            showToast('يرجى إدخال اسم الاختبار وتاريخ صحيح');
+            return;
+          }
+
+          state.exams.push({
+            id: `ex_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            icon: iconVal,
+            name: nameVal,
+            date: dateVal,
+            done: false
+          });
+          writeStorageJson(STORAGE_KEYS.EXAMS, state.exams);
+          if (nameInput) nameInput.value = '';
+          renderCountdown();
+          showToast('تمت إضافة الاختبار');
+        } catch (_) {}
+      }
+
+      function toggleExamDone(examId) {
+        try {
+          state.exams = state.exams.map((ex) => {
+            if (ex.id !== examId) return ex;
+            return { ...ex, done: !ex.done };
+          });
+          writeStorageJson(STORAGE_KEYS.EXAMS, state.exams);
+          renderCountdown();
+        } catch (_) {}
+      }
+
+      function removeExamItem(examId) {
+        try {
+          state.exams = state.exams.filter((e) => e.id !== examId);
+          writeStorageJson(STORAGE_KEYS.EXAMS, state.exams);
+          renderCountdown();
+          showToast('تم حذف الاختبار من القائمة');
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         FOCUS TIMER, SESSION COMPLETION, WATER & QURAN PAGE PROMPTS
+         ================================================================= */
+      function populateTimerSubjectSelect() {
+        try {
+          const select = document.getElementById('timer-subject-select');
+          if (!select) return;
+          select.innerHTML = state.subjects
+            .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon)} ${escapeHtml(s.title)}</option>`)
+            .join('');
+          const exists = state.subjects.some((s) => s.id === state.timerSubject);
+          if (!exists && state.subjects.length) {
+            state.timerSubject = state.subjects[0].id;
+          }
+          select.value = state.timerSubject;
+        } catch (_) {}
+      }
+
+      function getTotalDurationMs() {
+        return Math.max(1, state.timerMinutes) * 60 * 1000;
+      }
+
+      function renderTimerDisplay() {
+        try {
+          const clockEl = document.getElementById('timer-clock');
+          const barEl = document.getElementById('timer-bar');
+          const badgeEl = document.getElementById('timer-badge');
+          const toggleIcon = document.getElementById('timer-toggle-icon');
+          const toggleLabel = document.getElementById('timer-toggle-label');
+
+          const totalMs = getTotalDurationMs();
+          const remMs = timerRunning && timerEndMs
+            ? Math.max(0, timerEndMs - Date.now())
+            : Math.max(0, Math.min(totalMs, timerRemainingMs));
+
+          const totalSec = Math.ceil(remMs / 1000);
+          const mins = Math.floor(totalSec / 60);
+          const secs = totalSec % 60;
+
+          if (clockEl) {
+            clockEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+          }
+
+          if (barEl) {
+            const pct = Math.max(0, Math.min(100, (remMs / totalMs) * 100));
+            barEl.style.width = `${pct}%`;
+            barEl.style.backgroundColor = 'var(--accent-bar)';
+          }
+
+          if (badgeEl) {
+            badgeEl.textContent = timerRunning ? 'جاري التركيز' : remMs < totalMs && remMs > 0 ? 'متوقف مؤقتًا' : 'جاهز';
+          }
+
+          if (toggleIcon) toggleIcon.textContent = timerRunning ? '⏸️' : '▶️';
+          if (toggleLabel) toggleLabel.textContent = timerRunning ? 'إيقاف مؤقت' : 'ابدئي المذاكرة';
+        } catch (_) {}
+      }
+
+      function selectPresetMinutes(mins) {
+        try {
+          const parsed = Math.max(1, Math.min(360, Math.round(Number(mins) || 25)));
+          state.timerMinutes = parsed;
+          writeStorageString(STORAGE_KEYS.TIMER_MINS, String(parsed));
+          const customInput = document.getElementById('custom-timer-minutes-input');
+          if (customInput) customInput.value = String(parsed);
+          stopTimerInterval();
+          timerRunning = false;
+          timerEndMs = null;
+          sessionCompletionLock = false;
+          timerRemainingMs = parsed * 60 * 1000;
+          renderTimerDisplay();
+        } catch (_) {}
+      }
+
+      function applyCustomTimerMinutes() {
+        try {
+          const customInput = document.getElementById('custom-timer-minutes-input');
+          const rawVal = customInput ? parseInt(customInput.value, 10) : NaN;
+          if (!Number.isFinite(rawVal) || rawVal < 1 || rawVal > 360) {
+            showToast('أدخلي عدد دقائق بين 1 و 360');
+            return;
+          }
+          selectPresetMinutes(rawVal);
+          showToast(`تم ضبط المؤقت على ${rawVal} دقيقة`);
+        } catch (_) {}
+      }
+
+      function onTimerSubjectChange(subId) {
+        try {
+          state.timerSubject = subId;
+          writeStorageString(STORAGE_KEYS.TIMER_SUB, subId);
+        } catch (_) {}
+      }
+
+      function stopTimerInterval() {
+        try {
+          if (timerIntervalId) {
+            clearInterval(timerIntervalId);
+            timerIntervalId = null;
+          }
+        } catch (_) {}
+      }
+
+      function completeStudySession() {
+        try {
+          if (sessionCompletionLock) return;
+          sessionCompletionLock = true;
+
+          stopTimerInterval();
+          timerRunning = false;
+          timerEndMs = null;
+          timerRemainingMs = getTotalDurationMs();
+
+          const subj =
+            state.subjects.find((s) => s.id === state.timerSubject) ||
+            state.subjects[0] || {
+              id: 'english',
+              title: 'English',
+              icon: '🇬🇧'
+            };
+          const now = new Date();
+          const todayKey = getLocalDayKey(now);
+          const sessionRecord = {
+            id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            subjectId: subj.id,
+            subjectTitle: subj.title,
+            icon: subj.icon,
+            minutes: state.timerMinutes,
+            dateKey: todayKey,
+            completedAt: now.toISOString()
+          };
+
+          state.sessions.push(sessionRecord);
+          writeStorageJson(STORAGE_KEYS.SESSIONS, state.sessions);
+
+          const daily = syncDailyLogToCurrentDay();
+          daily.sessionsToday.push({
+            id: sessionRecord.id,
+            subjectId: sessionRecord.subjectId,
+            minutes: sessionRecord.minutes,
+            completedAt: sessionRecord.completedAt
+          });
+          writeStorageJson(STORAGE_KEYS.DAILY_LOG, daily);
+
+          syncBestRecordsWithCurrentState();
+          state.selectedSessionId = sessionRecord.id;
+
+          renderTimerDisplay();
+          renderEnergyCard();
+          renderGardenTab();
+          renderCareBloomTab();
+
+          playCompletionSound();
+          openReminderModal('session-complete', subj.title, state.timerMinutes);
+
+          setTimeout(() => {
+            sessionCompletionLock = false;
+          }, 600);
+        } catch (_) {
+          sessionCompletionLock = false;
+        }
+      }
+
+      function tickTimer() {
+        try {
+          if (!timerRunning || !timerEndMs) return;
+          const rem = timerEndMs - Date.now();
+          if (rem <= 0) {
+            timerRemainingMs = 0;
+            completeStudySession();
+          } else {
+            timerRemainingMs = rem;
+            renderTimerDisplay();
+          }
+        } catch (_) {}
+      }
+
+      function toggleStudyTimer() {
+        try {
+          if (timerRunning) {
+            timerRemainingMs = timerEndMs ? Math.max(0, timerEndMs - Date.now()) : timerRemainingMs;
+            timerRunning = false;
+            timerEndMs = null;
+            stopTimerInterval();
+            renderTimerDisplay();
+            return;
+          }
+
+          if (!timerRemainingMs || timerRemainingMs <= 0) {
+            timerRemainingMs = getTotalDurationMs();
+          }
+          sessionCompletionLock = false;
+          timerRunning = true;
+          timerEndMs = Date.now() + timerRemainingMs;
+          stopTimerInterval();
+          timerIntervalId = setInterval(tickTimer, 250);
+          renderTimerDisplay();
+        } catch (_) {}
+      }
+
+      function resetStudyTimer() {
+        try {
+          stopTimerInterval();
+          timerRunning = false;
+          timerEndMs = null;
+          sessionCompletionLock = false;
+          timerRemainingMs = getTotalDurationMs();
+          renderTimerDisplay();
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         WATER & QURAN PAGE DAILY TRACKER (PER DAY IN LOCALSTORAGE)
+         ================================================================= */
+      function renderWaterQuranTracker() {
+        try {
+          syncDailyLogToCurrentDay();
+          const waterEl = document.getElementById('water-count-label');
+          const quranEl = document.getElementById('quran-count-label');
+          const waterVal = Math.max(0, Number(state.waterQuran.water) || 0);
+          const quranVal = Math.max(0, Number(state.waterQuran.quran) || 0);
+
+          if (waterEl) {
+            waterEl.textContent = `${waterVal} ${waterVal === 1 ? 'كوب' : 'أكواب'} اليوم`;
+          }
+          if (quranEl) {
+            quranEl.textContent = `${quranVal} ${quranVal === 1 ? 'صفحة' : 'صفحات'} اليوم`;
+          }
+        } catch (_) {}
+      }
+
+      function adjustDailyTracker(kind, delta) {
+        try {
+          syncDailyLogToCurrentDay();
+          const step = Number(delta) || 0;
+          if (kind === 'water') {
+            state.waterQuran.water = Math.max(0, (Number(state.waterQuran.water) || 0) + step);
+          } else if (kind === 'quran') {
+            state.waterQuran.quran = Math.max(0, (Number(state.waterQuran.quran) || 0) + step);
+          }
+          writeStorageJson(STORAGE_KEYS.WATER_QURAN_DAILY, state.waterQuran);
+          syncBestRecordsWithCurrentState();
+          renderWaterQuranTracker();
+          renderCareBloomTab();
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         STUDY TAB (NO SUBJECT DELETE BUTTON, CHAPTER DELETE + ADD CHAPTER)
+         ================================================================= */
+      function addChapterToSubject(subjectId) {
+        try {
+          const input = document.getElementById(`new-topic-input-${subjectId}`);
+          if (!input) return;
+          const title = input.value.trim();
+          if (!title) {
+            showToast('يرجى إدخال اسم الفصل أو الوحدة');
+            return;
+          }
+          state.subjects = state.subjects.map((sub) => {
+            if (sub.id !== subjectId) return sub;
+            return { ...sub, topics: sub.topics.concat(title) };
+          });
+          saveSubjectsList();
+          input.value = '';
+          state.collapsed[subjectId] = false;
+          writeStorageJson(STORAGE_KEYS.COLLAPSED, state.collapsed);
+          renderStudyTab();
+          renderCareBloomTab();
+          showToast('تمت إضافة الفصل');
+        } catch (_) {}
+      }
+
+      function removeChapterFromSubject(subjectId, topicIdx) {
+        try {
+          const targetSub = state.subjects.find((s) => s.id === subjectId);
+          if (!targetSub) return;
+          if (targetSub.topics.length <= 1) {
+            showToast('يجب الإبقاء على فصل واحد على الأقل في المادة');
+            return;
+          }
+
+          const updatedSubjects = state.subjects.map((sub) => {
+            if (sub.id !== subjectId) return sub;
+            return {
+              ...sub,
+              topics: sub.topics.filter((_, idx) => idx !== topicIdx)
+            };
+          });
+
+          const remappedChecked = {};
+          const remappedDailyChecked = {};
+          const daily = syncDailyLogToCurrentDay();
+          const dailyCheckedToday = daily && daily.checkedToday ? daily.checkedToday : {};
+
+          Object.keys(state.checked || {}).forEach((key) => {
+            if (!state.checked[key]) return;
+            const prefix = `${subjectId}_`;
+            if (!key.startsWith(prefix)) {
+              remappedChecked[key] = true;
+              return;
+            }
+            const oldIdx = parseInt(key.slice(prefix.length), 10);
+            if (!Number.isFinite(oldIdx) || oldIdx === topicIdx) return;
+            const newIdx = oldIdx > topicIdx ? oldIdx - 1 : oldIdx;
+            remappedChecked[`${subjectId}_${newIdx}`] = true;
+          });
+
+          Object.keys(dailyCheckedToday).forEach((key) => {
+            if (!dailyCheckedToday[key]) return;
+            const prefix = `${subjectId}_`;
+            if (!key.startsWith(prefix)) {
+              remappedDailyChecked[key] = true;
+              return;
+            }
+            const oldIdx = parseInt(key.slice(prefix.length), 10);
+            if (!Number.isFinite(oldIdx) || oldIdx === topicIdx) return;
+            const newIdx = oldIdx > topicIdx ? oldIdx - 1 : oldIdx;
+            remappedDailyChecked[`${subjectId}_${newIdx}`] = true;
+          });
+
+          state.subjects = updatedSubjects;
+          state.checked = remappedChecked;
+          daily.checkedToday = remappedDailyChecked;
+
+          saveSubjectsList();
+          writeStorageJson(STORAGE_KEYS.CHECKED, state.checked);
+          writeStorageJson(STORAGE_KEYS.DAILY_LOG, daily);
+
+          renderStudyTab();
+          renderEnergyCard();
+          renderCareBloomTab();
+          showToast('تم حذف الفصل');
+        } catch (_) {}
+      }
+
+      function addSubjectItem() {
+        try {
+          const iconEl = document.getElementById('new-subject-icon');
+          const titleEl = document.getElementById('new-subject-title');
+          const title = titleEl ? titleEl.value.trim() : '';
+          const icon = iconEl && iconEl.value.trim() ? iconEl.value.trim() : '📘';
+
+          if (!title) {
+            showToast('يرجى إدخال اسم المادة الجديدة');
+            return;
+          }
+
+          const stylePreset = PLANT_PALETTE_CHOICES[state.subjects.length % PLANT_PALETTE_CHOICES.length];
+          const newSub = {
+            id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            icon,
+            plantStyle: stylePreset.plantStyle,
+            plantColor: stylePreset.plantColor,
+            leafColor: stylePreset.leafColor,
+            centerColor: stylePreset.centerColor,
+            title,
+            topics: ['Chapter 1', 'Chapter 2']
+          };
+
+          state.subjects.push(newSub);
+          saveSubjectsList();
+          if (titleEl) titleEl.value = '';
+          populateTimerSubjectSelect();
+          renderStudyTab();
+          renderGardenTab();
+          renderCareBloomTab();
+          showToast('تمت إضافة المادة الدراسية');
+        } catch (_) {}
+      }
+
+      function toggleSubjectCollapse(subjectId) {
+        try {
+          state.collapsed[subjectId] = !state.collapsed[subjectId];
+          writeStorageJson(STORAGE_KEYS.COLLAPSED, state.collapsed);
+          renderStudyTab();
+        } catch (_) {}
+      }
+
+      function setAllSubjectsCollapsed(collapsedVal) {
+        try {
+          state.subjects.forEach((s) => {
+            state.collapsed[s.id] = Boolean(collapsedVal);
+          });
+          writeStorageJson(STORAGE_KEYS.COLLAPSED, state.collapsed);
+          renderStudyTab();
+        } catch (_) {}
+      }
+
+      function renderStudyTab() {
+        try {
+          const container = document.getElementById('study-subjects-list');
+          if (!container) return;
+
+          const searchInput = document.getElementById('study-search-input');
+          const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+          const filtered = state.subjects.filter((sub) => {
+            if (!query) return true;
+            const matchTitle = sub.title.toLowerCase().includes(query);
+            const matchTopic = sub.topics.some((t) => t.toLowerCase().includes(query));
+            return matchTitle || matchTopic;
+          });
+
+          const sorted = filtered
+            .map((sub, originalIndex) => ({
+              sub,
+              originalIndex,
+              comp: getSubjectCompletion(sub)
+            }))
+            .sort((a, b) => {
+              if (a.comp.isComplete !== b.comp.isComplete) {
+                return a.comp.isComplete ? 1 : -1;
+              }
+              return a.originalIndex - b.originalIndex;
+            });
+
+          if (!sorted.length) {
+            container.innerHTML = `<div class="cb-card cb-subtext" style="text-align: center; font-size: 0.85rem; font-weight: 700;">لا توجد نتائج مطابقة للبحث.</div>`;
+            return;
+          }
+
+          container.innerHTML = sorted
+            .map(({ sub, comp }) => {
+              const isCollapsed = Boolean(state.collapsed[sub.id]);
+              const barColor = getSubjectProgressBarColor(comp.done, comp.total);
+
+              const topicsHtml = sub.topics
+                .map((topic, idx) => {
+                  if (query && !topic.toLowerCase().includes(query) && !sub.title.toLowerCase().includes(query)) {
+                    return '';
+                  }
+                  const checked = Boolean(state.checked[`${sub.id}_${idx}`]);
+                  return `
+                    <div class="checklist-item cb-card-subtle" style="justify-content: space-between;">
+                      <label style="display: flex; align-items: center; gap: 0.65rem; flex: 1; min-width: 0; cursor: pointer;">
+                        <input
+                          type="checkbox"
+                          class="nursing-checkbox"
+                          ${checked ? 'checked' : ''}
+                          onchange="toggleTopicChecked('${escapeHtml(sub.id)}', ${idx})"
+                        />
+                        <span class="cb-text ${checked ? 'topic-done' : ''}" style="font-size: 0.84rem; font-weight: 700; word-break: break-word;">
+                          ${escapeHtml(topic)}
+                        </span>
+                      </label>
+                      <button
+                        type="button"
+                        onclick="removeChapterFromSubject('${escapeHtml(sub.id)}', ${idx})"
+                        class="cb-ghost-btn cb-subtext"
+                        style="padding: 0.24rem 0.55rem; font-size: 0.72rem; flex-shrink: 0;"
+                        aria-label="حذف الفصل ${escapeHtml(topic)}"
+                      >
+                        حذف
+                      </button>
+                    </div>
+                  `;
+                })
+                .join('');
+
+              return `
+                <div class="cb-card stack-sm" style="${comp.isComplete ? 'opacity: 0.92;' : ''}">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;">
+                    <button
+                      type="button"
+                      onclick="toggleSubjectCollapse('${escapeHtml(sub.id)}')"
+                      class="subject-header-btn"
+                    >
+                      <span style="font-size: 1.35rem;">${escapeHtml(sub.icon)}</span>
+                      <div style="min-width: 0; flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                          <span class="cb-text" style="font-size: 0.98rem; font-weight: 800;">${escapeHtml(sub.title)}</span>
+                          ${comp.isComplete ? `<span class="done-tag-badge">تم الانتهاء ✨</span>` : ''}
+                        </div>
+                        <div class="cb-subtext" style="font-size: 0.74rem; font-weight: 700; margin-top: 0.12rem;">
+                          ${comp.done} من ${comp.total} (${comp.pct}%)
+                        </div>
+                      </div>
+                    </button>
+
+                    <div style="display: flex; align-items: center; gap: 0.35rem;">
+                      <button
+                        type="button"
+                        onclick="toggleSubjectCollapse('${escapeHtml(sub.id)}')"
+                        class="cb-ghost-btn cb-text"
+                        style="padding: 0.3rem 0.6rem; font-size: 0.76rem;"
+                        aria-label="طي أو توسيع المادة"
+                      >
+                        ${isCollapsed ? '▼' : '▲'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="progress-track" style="margin-top: 0.35rem;">
+                    <div
+                      class="cb-progress-fill"
+                      style="width: ${comp.pct}%; background-color: ${barColor};"
+                    ></div>
+                  </div>
+
+                  <div class="${isCollapsed ? 'hidden' : 'stack-sm'}">
+                    <div class="checklist-grid">
+                      ${topicsHtml}
+                    </div>
+                    <div style="display: flex; gap: 0.45rem; margin-top: 0.55rem;">
+                      <input
+                        type="text"
+                        id="new-topic-input-${escapeHtml(sub.id)}"
+                        placeholder="إضافة فصل جديد إلى ${escapeHtml(sub.title)}..."
+                        class="cb-input cb-card-subtle cb-text"
+                        style="flex: 1; padding: 0.45rem 0.7rem; font-size: 0.78rem;"
+                      />
+                      <button
+                        type="button"
+                        onclick="addChapterToSubject('${escapeHtml(sub.id)}')"
+                        class="cb-btn"
+                        style="padding: 0.45rem 0.75rem; font-size: 0.76rem;"
+                      >
+                        + فصل
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         GARDEN TAB (INDEPENDENT SVG PLANTS ON GRASS PLOTS PER SESSION)
+         ================================================================= */
+      function getSubjectMeta(subjectId) {
+        return (
+          state.subjects.find((s) => s.id === subjectId) ||
+          DEFAULT_SUBJECTS.find((s) => s.id === subjectId) ||
+          state.subjects[0] || {
+            id: 'english',
+            icon: '🇬🇧',
+            plantStyle: 'lavender-spike',
+            plantColor: '#2563EB',
+            leafColor: '#15803D',
+            centerColor: '#FBBF24',
+            title: 'English'
+          }
+        );
+      }
+
+      function buildBotanicalSvg(meta, mins) {
+        const scale = mins >= 50 ? 1.18 : mins >= 25 ? 1.04 : 0.94;
+        const w = Math.round(58 * scale);
+        const h = Math.round(78 * scale);
+        const petal = meta.plantColor || '#2563EB';
+        const leaf = meta.leafColor || '#15803D';
+        const center = meta.centerColor || '#FBBF24';
+
+        let flowerSvg = '';
+        switch (meta.plantStyle) {
+          case 'blossom-bud':
+            flowerSvg = `
+              <path d="M30,72 Q29,48 30,22" stroke="${leaf}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <path d="M29,58 Q13,53 12,41 Q22,44 29,54 Z" fill="${leaf}"/>
+              <path d="M31,52 Q47,47 48,35 Q38,38 31,48 Z" fill="${leaf}"/>
+              <circle cx="30" cy="20" r="9.5" fill="${petal}"/>
+              <circle cx="21" cy="24" r="7.5" fill="${petal}"/>
+              <circle cx="39" cy="24" r="7.5" fill="${petal}"/>
+              <circle cx="30" cy="22" r="4.5" fill="${center}"/>
+            `;
+            break;
+          case 'lavender-spike':
+            flowerSvg = `
+              <path d="M30,72 Q28,44 30,14" stroke="${leaf}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <path d="M29,56 Q14,49 12,38 Q22,40 29,52 Z" fill="${leaf}"/>
+              <path d="M31,48 Q46,41 48,30 Q38,32 31,44 Z" fill="${leaf}"/>
+              <ellipse cx="24" cy="34" rx="5.5" ry="3.6" transform="rotate(-20 24 34)" fill="${petal}"/>
+              <ellipse cx="36" cy="30" rx="5.5" ry="3.6" transform="rotate(20 36 30)" fill="${petal}"/>
+              <ellipse cx="25" cy="23" rx="5.2" ry="3.4" transform="rotate(-18 25 23)" fill="${petal}"/>
+              <ellipse cx="35" cy="19" rx="5.2" ry="3.4" transform="rotate(18 35 19)" fill="${petal}"/>
+              <circle cx="30" cy="12" r="5" fill="${petal}"/>
+              <circle cx="30" cy="25" r="2.2" fill="${center}"/>
+            `;
+            break;
+          case 'emerald-fern':
+            flowerSvg = `
+              <path d="M30,72 Q29,46 30,18" stroke="${leaf}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M29,60 Q11,55 9,42 Q21,44 29,56 Z" fill="${petal}"/>
+              <path d="M31,54 Q49,49 51,36 Q39,38 31,50 Z" fill="${petal}"/>
+              <path d="M29,42 Q13,36 12,24 Q22,26 29,38 Z" fill="${leaf}"/>
+              <path d="M31,36 Q47,30 48,18 Q38,20 31,32 Z" fill="${leaf}"/>
+              <circle cx="30" cy="16" r="5.5" fill="${petal}"/>
+              <circle cx="30" cy="16" r="2.2" fill="${center}"/>
+            `;
+            break;
+          case 'sun-daisy':
+            flowerSvg = `
+              <path d="M30,72 Q31,52 30,32" stroke="${leaf}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <path d="M29,58 Q13,54 11,43 Q22,45 29,54 Z" fill="${leaf}"/>
+              <path d="M31,53 Q47,49 49,38 Q38,40 31,49 Z" fill="${leaf}"/>
+              <g transform="translate(30,28)">
+                <ellipse cx="0" cy="-11" rx="4.5" ry="8" fill="${petal}"/>
+                <ellipse cx="0" cy="11" rx="4.5" ry="8" fill="${petal}"/>
+                <ellipse cx="-11" cy="0" rx="8" ry="4.5" fill="${petal}"/>
+                <ellipse cx="11" cy="0" rx="8" ry="4.5" fill="${petal}"/>
+                <ellipse cx="-8" cy="-8" rx="5" ry="7.5" transform="rotate(-45 -8 -8)" fill="${petal}"/>
+                <ellipse cx="8" cy="-8" rx="5" ry="7.5" transform="rotate(45 8 -8)" fill="${petal}"/>
+                <ellipse cx="-8" cy="8" rx="5" ry="7.5" transform="rotate(45 -8 8)" fill="${petal}"/>
+                <ellipse cx="8" cy="8" rx="5" ry="7.5" transform="rotate(-45 8 8)" fill="${petal}"/>
+                <circle cx="0" cy="0" r="6.2" fill="${center}"/>
+              </g>
+            `;
+            break;
+          case 'coral-tulip':
+            flowerSvg = `
+              <path d="M30,72 L30,36" stroke="${leaf}" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+              <path d="M29,62 Q12,56 11,42 Q22,45 29,58 Z" fill="${leaf}"/>
+              <path d="M31,58 Q48,52 49,38 Q38,41 31,54 Z" fill="${leaf}"/>
+              <path d="M18,20 L18,34 Q18,41 30,41 Q42,41 42,34 L42,20 L35,28 L30,17 L25,28 Z" fill="${petal}"/>
+              <circle cx="30" cy="29" r="3" fill="${center}"/>
+            `;
+            break;
+          case 'amber-bell':
+            flowerSvg = `
+              <path d="M30,72 Q32,46 28,20" stroke="${leaf}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M29,60 Q14,55 13,44 Q22,46 29,56 Z" fill="${leaf}"/>
+              <path d="M30,44 Q44,39 45,29 Q36,31 30,40 Z" fill="${leaf}"/>
+              <path d="M20,24 Q20,13 29,13 Q38,13 38,24 Q38,29 29,29 Q20,29 20,24 Z" fill="${petal}"/>
+              <circle cx="29" cy="29" r="2.6" fill="${center}"/>
+              <path d="M39,40 Q39,31 47,31 Q55,31 55,40 Q55,44 47,44 Q39,44 39,40 Z" fill="${petal}"/>
+            `;
+            break;
+          default:
+            flowerSvg = `
+              <path d="M30,72 Q29,50 30,30" stroke="${leaf}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <path d="M29,59 Q13,55 12,44 Q22,46 29,55 Z" fill="${leaf}"/>
+              <path d="M31,55 Q47,51 48,40 Q38,42 31,51 Z" fill="${leaf}"/>
+              <g transform="translate(30,27)">
+                <circle cx="0" cy="-10" r="7.5" fill="${petal}"/>
+                <circle cx="9.5" cy="-3" r="7.5" fill="${petal}"/>
+                <circle cx="6" cy="8.5" r="7.5" fill="${petal}"/>
+                <circle cx="-6" cy="8.5" r="7.5" fill="${petal}"/>
+                <circle cx="-9.5" cy="-3" r="7.5" fill="${petal}"/>
+                <circle cx="0" cy="0" r="6" fill="${center}"/>
+              </g>
+            `;
+            break;
+        }
+
+        const grassPlotSvg = `
+          <ellipse cx="30" cy="75" rx="24" ry="5.5" fill="#4B7F47" opacity="0.72"/>
+          <path d="M12,75 L8,66 M18,75 L16,64 M24,75 L23,65 M36,75 L37,65 M42,75 L44,64 M48,75 L52,66" stroke="#3A6B37" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+
+        return `
+          <svg class="botanical-svg" width="${w}" height="${h}" viewBox="0 0 60 82" aria-hidden="true">
+            ${flowerSvg}
+            ${grassPlotSvg}
+          </svg>
+        `;
+      }
+
+      function selectSessionPlant(sessionId) {
+        try {
+          state.selectedSessionId = state.selectedSessionId === sessionId ? null : sessionId;
+          renderGardenTab();
+        } catch (_) {}
+      }
+
+      function showSessionHoverInfo(sessionId) {
+        try {
+          const infoBox = document.getElementById('garden-selected-info');
+          const sess = state.sessions.find((s) => s.id === sessionId);
+          if (!infoBox || !sess) return;
+          infoBox.classList.remove('hidden');
+          infoBox.textContent = `${sess.icon} ${sess.subjectTitle} — ${sess.minutes} دقيقة (${sess.dateKey || ''})`;
+        } catch (_) {}
+      }
+
+      function renderGardenTab() {
+        try {
+          const fieldEl = document.getElementById('garden-sessions-field');
+          const plantsCountEl = document.getElementById('garden-plants-count');
+          const totalMinsEl = document.getElementById('garden-total-minutes');
+          const sessionsCountEl = document.getElementById('garden-sessions-count');
+          const subjectMinutesBox = document.getElementById('garden-subject-minutes-box');
+          const infoBox = document.getElementById('garden-selected-info');
+
+          const minutesBySubject = {};
+          const plantsBySubject = {};
+          state.subjects.forEach((s) => {
+            minutesBySubject[s.id] = 0;
+            plantsBySubject[s.id] = 0;
+          });
+
+          let totalMinutes = 0;
+          state.sessions.forEach((sess) => {
+            const mins = Number(sess.minutes) || 0;
+            totalMinutes += mins;
+            minutesBySubject[sess.subjectId] = (minutesBySubject[sess.subjectId] || 0) + mins;
+            plantsBySubject[sess.subjectId] = (plantsBySubject[sess.subjectId] || 0) + 1;
+          });
+
+          const totalPlants = state.sessions.length;
+          if (plantsCountEl) {
+            plantsCountEl.textContent = `${totalPlants} ${totalPlants === 1 ? 'نبتة' : 'نباتات'}`;
+          }
+          if (totalMinsEl) totalMinsEl.textContent = `إجمالي المذاكرة: ${totalMinutes} دقيقة`;
+          if (sessionsCountEl) {
+            sessionsCountEl.textContent = `${state.sessions.length} ${state.sessions.length === 1 ? 'جلسة مكتملة' : 'جلسات مكتملة'}`;
+          }
+
+          if (fieldEl) {
+            if (!state.sessions.length) {
+              fieldEl.innerHTML = `
+                <div class="cb-glass cb-text" style="padding: 0.85rem 1.15rem; border-radius: 1.15rem; font-size: 0.84rem; font-weight: 800; text-align: center;">
+                  العشب بانتظار أول جلسة مذاكرة مكتملة لتزرع نبتتها الأولى 🌱
+                </div>
+              `;
+            } else {
+              fieldEl.innerHTML = state.sessions
+                .map((sess) => {
+                  const meta = getSubjectMeta(sess.subjectId);
+                  const isSelected = state.selectedSessionId === sess.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectSessionPlant('${escapeHtml(sess.id)}')"
+                      onmouseenter="showSessionHoverInfo('${escapeHtml(sess.id)}')"
+                      class="session-plant-btn ${isSelected ? 'is-selected' : ''}"
+                      title="${escapeHtml(sess.subjectTitle)} — ${sess.minutes} دقيقة"
+                      aria-label="${escapeHtml(sess.subjectTitle)} — ${sess.minutes} دقيقة"
+                    >
+                      <span class="plant-sway">${buildBotanicalSvg(meta, sess.minutes)}</span>
+                      <span class="cb-glass cb-text" style="margin-top: 0.2rem; font-size: 0.68rem; font-weight: 800; padding: 0.14rem 0.5rem; border-radius: 999px;">
+                        ${sess.minutes} د
+                      </span>
+                    </button>
+                  `;
+                })
+                .join('');
+            }
+          }
+
+          if (infoBox) {
+            const selected = state.sessions.find((s) => s.id === state.selectedSessionId);
+            if (selected) {
+              infoBox.classList.remove('hidden');
+              infoBox.textContent = `${selected.icon} ${selected.subjectTitle} — ${selected.minutes} دقيقة (${selected.dateKey || ''})`;
+            } else {
+              infoBox.classList.add('hidden');
+              infoBox.textContent = '';
+            }
+          }
+
+          if (subjectMinutesBox) {
+            subjectMinutesBox.innerHTML = state.subjects.map((sub) => {
+              const subMins = minutesBySubject[sub.id] || 0;
+              const subPlants = plantsBySubject[sub.id] || 0;
+              return `
+                <div class="subject-minute-row cb-card">
+                  <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 0;">
+                    <span style="display: inline-flex; width: 1.5rem; height: 1.9rem; align-items: center; justify-content: center; flex-shrink: 0;">
+                      ${buildBotanicalSvg(sub, 25).replace(/width="\d+" height="\d+"/, 'width="22" height="30"')}
+                    </span>
+                    <span class="cb-text" style="font-size: 0.84rem; font-weight: 800;">${escapeHtml(sub.icon)} ${escapeHtml(sub.title)}</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
+                    <span class="pill-badge cb-card-subtle cb-subtext">${subPlants} نبتة</span>
+                    <span class="pill-badge cb-card-subtle cb-text">${subMins} دقيقة</span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         LIBRARY TAB (FIXED LINKS + OPEN WITH FALLBACK & COPY ONLY)
+         ================================================================= */
+      function openLinkFallbackModal(titleText, rawUrl) {
+        try {
+          const safeUrl = FIXED_LIBRARY_LINKS[rawUrl] || String(rawUrl || '').trim();
+          const modal = document.getElementById('link-fallback-modal');
+          const titleEl = document.getElementById('link-fallback-title');
+          const boxEl = document.getElementById('link-fallback-url-box');
+          const anchorEl = document.getElementById('link-fallback-direct-anchor');
+
+          if (titleEl) titleEl.textContent = titleText || 'فتح الرابط';
+          if (boxEl) boxEl.textContent = safeUrl;
+          if (anchorEl) anchorEl.href = safeUrl || '#';
+          if (modal) modal.classList.remove('hidden');
+        } catch (_) {}
+      }
+
+      function closeLinkFallbackModal() {
+        try {
+          const modal = document.getElementById('link-fallback-modal');
+          if (modal) modal.classList.add('hidden');
+        } catch (_) {}
+      }
+
+      function handleLibraryOpenClick(event, keyOrUrl, titleLabel) {
+        const safeUrl = FIXED_LIBRARY_LINKS[keyOrUrl] || String(keyOrUrl || '').trim();
+        if (!safeUrl) {
+          if (event) event.preventDefault();
+          showToast('الرابط غير متوفر');
+          return;
+        }
+        try {
+          const win = window.open(safeUrl, '_blank', 'noopener,noreferrer');
+          if (win) {
+            if (event) event.preventDefault();
+          } else {
+            if (event) event.preventDefault();
+            openLinkFallbackModal(titleLabel, safeUrl);
+          }
+        } catch (_) {
+          if (event) event.preventDefault();
+          openLinkFallbackModal(titleLabel, safeUrl);
+        }
+      }
+
+      function copyLibraryLink(key) {
+        try {
+          const url = FIXED_LIBRARY_LINKS[key] || '';
+          copyTextSafely(url);
+          showToast('تم نسخ الرابط');
+        } catch (_) {}
+      }
+
+      function buildLibraryCardHtml(key) {
+        const meta = LIBRARY_CARD_META[key];
+        const safeUrl = FIXED_LIBRARY_LINKS[key];
+        if (!meta || !safeUrl) return '';
+
+        const headerHtml =
+          meta.group === 'english'
+            ? `
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;">
+                <div>
+                  <span class="pill-badge cb-card cb-text">${escapeHtml(meta.badge)}</span>
+                  <div class="cb-text" style="font-size: 0.94rem; font-weight: 800; margin-top: 0.45rem;">${escapeHtml(meta.title)}</div>
+                  <div class="cb-subtext" style="font-size: 0.75rem; margin-top: 0.15rem;">${escapeHtml(meta.subtitle)}</div>
+                </div>
+                <span style="font-size: 1.3rem;">📄</span>
+              </div>
+            `
+            : `
+              <div>
+                <div class="cb-text" style="font-size: 0.94rem; font-weight: 800;">${escapeHtml(meta.icon)} ${escapeHtml(meta.title)}</div>
+                <div class="cb-subtext" style="font-size: 0.75rem; margin-top: 0.12rem;">${escapeHtml(meta.subtitle)}</div>
+              </div>
+            `;
+
+        return `
+          <div class="cb-card-subtle stack-sm">
+            ${headerHtml}
+
+            <div class="cb-card cb-subtext" style="padding: 0.55rem 0.75rem; border-radius: 0.8rem; font-size: 0.73rem; word-break: break-all;">
+              ${escapeHtml(safeUrl)}
+            </div>
+
+            <div class="library-actions-row">
+              <a
+                href="${escapeHtml(safeUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="handleLibraryOpenClick(event, '${escapeHtml(key)}', ${JSON.stringify(meta.title)})"
+                class="cb-btn"
+                style="flex: 1; min-width: 6.5rem; padding: 0.5rem 0.75rem; font-size: 0.78rem;"
+              >
+                ${escapeHtml(meta.openLabel)}
+              </a>
+              <button
+                type="button"
+                onclick="copyLibraryLink('${escapeHtml(key)}')"
+                class="cb-ghost-btn cb-text"
+                style="padding: 0.48rem 0.75rem; font-size: 0.74rem;"
+              >
+                نسخ
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLibraryTab() {
+        try {
+          const englishContainer = document.getElementById('library-english-files');
+          const linksContainer = document.getElementById('library-subject-links');
+
+          if (englishContainer) {
+            englishContainer.innerHTML = ['q1', 'q2'].map((k) => buildLibraryCardHtml(k)).join('');
+          }
+
+          if (linksContainer) {
+            linksContainer.innerHTML = ['sociology', 'basic'].map((k) => buildLibraryCardHtml(k)).join('');
+          }
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         CAREBLOOM TAB (SVG CLOSED BOOK -> OPEN BOOK -> FULL FLOWER JOURNEY & LEADERBOARD)
+         ================================================================= */
+      function buildBloomJourneySvg(pct) {
+        const isDark = state.theme === 'dark';
+        const coverPink = isDark ? '#9E6B77' : '#E8C7CE';
+        const spineGreen = isDark ? '#7FA085' : '#6F9375';
+        const pageCream = isDark ? '#DCE4DD' : '#FBF9F4';
+        const pageLine = isDark ? '#9AA99E' : '#B9C4BC';
+        const stemGreen = isDark ? '#78A87E' : '#4E8254';
+        const petalMain = isDark ? '#F497B6' : '#E56B96';
+        const petalSoft = isDark ? '#FBC2D4' : '#F49BB8';
+        const goldCenter = '#fcd34d';
+
+        // 0%: Closed book SVG
+        if (pct <= 0) {
+          return `
+            <svg width="138" height="96" viewBox="0 0 138 96" aria-label="كتاب مغلق">
+              <rect x="24" y="34" width="90" height="36" rx="8" fill="${coverPink}" stroke="${spineGreen}" stroke-width="3"/>
+              <rect x="28" y="62" width="82" height="7" rx="3.5" fill="${pageCream}" stroke="${pageLine}" stroke-width="1.5"/>
+              <path d="M36,38 L36,66" stroke="${spineGreen}" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="60" y="45" width="22" height="5" rx="2.5" fill="${pageCream}" opacity="0.85"/>
+            </svg>
+          `;
+        }
+
+        // 1% - 49%: Open book with young sprout SVG
+        if (pct < 50) {
+          return `
+            <svg width="168" height="128" viewBox="0 0 168 128" aria-label="كتاب مفتوح مع برعم">
+              <path d="M22,86 Q53,80 84,88 Q115,80 146,86 L142,112 Q112,106 84,114 Q56,106 26,112 Z" fill="${pageCream}" stroke="${spineGreen}" stroke-width="2.6"/>
+              <path d="M84,88 L84,114" stroke="${spineGreen}" stroke-width="2.4"/>
+              <path d="M36,94 L68,96 M36,101 L66,103 M100,96 L132,94 M102,103 L132,101" stroke="${pageLine}" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M84,88 Q82,66 85,52" stroke="${stemGreen}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              <path d="M84,68 Q67,62 65,50 Q76,52 84,64 Z" fill="${petalSoft}" stroke="${stemGreen}" stroke-width="1.8"/>
+              <path d="M85,62 Q102,56 104,44 Q93,46 85,58 Z" fill="${petalMain}" stroke="${stemGreen}" stroke-width="1.8"/>
+            </svg>
+          `;
+        }
+
+        // 50% - 99%: Open book with blooming flower SVG
+        if (pct < 100) {
+          return `
+            <svg width="176" height="142" viewBox="0 0 176 142" aria-label="كتاب مفتوح وزهرة متفتحة">
+              <path d="M24,102 Q56,96 88,104 Q120,96 152,102 L148,126 Q118,120 88,128 Q58,120 28,126 Z" fill="${pageCream}" stroke="${spineGreen}" stroke-width="2.6"/>
+              <path d="M88,104 L88,128" stroke="${spineGreen}" stroke-width="2.4"/>
+              <path d="M88,104 Q87,74 88,48" stroke="${stemGreen}" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+              <path d="M87,82 Q66,76 64,62 Q77,65 87,77 Z" fill="${stemGreen}"/>
+              <path d="M89,75 Q110,69 112,55 Q99,58 89,70 Z" fill="${stemGreen}"/>
+              <g transform="translate(88,42)">
+                <ellipse cx="0" cy="-14" rx="7.5" ry="12" fill="${petalMain}"/>
+                <ellipse cx="13.5" cy="-4" rx="12" ry="7.5" fill="${petalSoft}"/>
+                <ellipse cx="8.5" cy="12" rx="7.5" ry="12" fill="${petalMain}"/>
+                <ellipse cx="-8.5" cy="12" rx="7.5" ry="12" fill="${petalSoft}"/>
+                <ellipse cx="-13.5" cy="-4" rx="12" ry="7.5" fill="${petalMain}"/>
+                <circle cx="0" cy="0" r="7.5" fill="${goldCenter}"/>
+              </g>
+            </svg>
+          `;
+        }
+
+        // 100%: Full bloom flower SVG
+        return `
+          <svg width="184" height="150" viewBox="0 0 184 150" aria-label="إزهار كامل">
+            <path d="M26,112 Q59,106 92,114 Q125,106 158,112 L154,134 Q123,128 92,136 Q61,128 30,134 Z" fill="${pageCream}" stroke="${spineGreen}" stroke-width="2.6"/>
+            <path d="M92,114 L92,136" stroke="${spineGreen}" stroke-width="2.4"/>
+            <path d="M92,114 Q91,78 92,44" stroke="${stemGreen}" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M91,88 Q67,82 65,66 Q79,70 91,83 Z" fill="${stemGreen}"/>
+            <path d="M93,80 Q117,74 119,58 Q105,62 93,75 Z" fill="${stemGreen}"/>
+            <g transform="translate(92,38)">
+              <ellipse cx="0" cy="-16" rx="8.5" ry="14" fill="${petalMain}"/>
+              <ellipse cx="15" cy="-5" rx="14" ry="8.5" fill="${petalSoft}"/>
+              <ellipse cx="10" cy="14" rx="8.5" ry="14" fill="${petalMain}"/>
+              <ellipse cx="-10" cy="14" rx="8.5" ry="14" fill="${petalSoft}"/>
+              <ellipse cx="-15" cy="-5" rx="14" ry="8.5" fill="${petalMain}"/>
+              <circle cx="0" cy="0" r="8.5" fill="${goldCenter}"/>
+            </g>
+            <circle cx="54" cy="30" r="3" fill="${goldCenter}"/>
+            <circle cx="132" cy="26" r="3.5" fill="${goldCenter}"/>
+          </svg>
+        `;
+      }
+
+      function setBloomPreview(pctVal) {
+        try {
+          state.bloomPreviewPct = state.bloomPreviewPct === pctVal ? null : pctVal;
+          renderCareBloomTab();
+        } catch (_) {}
+      }
+
+      function renderCareBloomTab() {
+        try {
+          const leftPercentEl = document.getElementById('book-left-percent');
+          const leftStageEl = document.getElementById('book-left-stage');
+          const rightSproutEl = document.getElementById('book-right-sprout');
+          const bloomVisualEl = document.getElementById('book-bloom-visual');
+          const milestonesRowEl = document.getElementById('book-milestones-row');
+          const achievementsGridEl = document.getElementById('book-achievements-grid');
+          const achievementsCountEl = document.getElementById('book-achievements-count');
+
+          let totalTopics = 0;
+          let doneTopics = 0;
+          state.subjects.forEach((sub) => {
+            const comp = getSubjectCompletion(sub);
+            totalTopics += comp.total;
+            doneTopics += comp.done;
+          });
+          const actualPct = totalTopics > 0 ? Math.round((doneTopics / totalTopics) * 100) : 0;
+          const displayPct = typeof state.bloomPreviewPct === 'number' ? state.bloomPreviewPct : actualPct;
+
+          if (leftPercentEl) leftPercentEl.textContent = `${displayPct}%`;
+          if (leftStageEl) {
+            if (displayPct <= 0) {
+              leftStageEl.textContent = '📕 كتاب مغلق';
+            } else if (displayPct < 100) {
+              leftStageEl.textContent = '📖 كتاب مفتوح';
+            } else {
+              leftStageEl.textContent = '🌸 زهرة مكتملة';
+            }
+          }
+          if (rightSproutEl) {
+            const sproutLabel =
+              displayPct >= 100
+                ? '🌸 زهرة'
+                : displayPct >= 75
+                  ? '🌸 إزهار متكامل'
+                  : displayPct >= 50
+                    ? '🌷 برعم متفتح'
+                    : displayPct >= 25
+                      ? '🌿 نمو أولي'
+                      : '🌱 بذرة';
+            rightSproutEl.textContent = `${displayPct}% ${sproutLabel}`;
+          }
+
+          if (bloomVisualEl) {
+            bloomVisualEl.innerHTML = buildBloomJourneySvg(displayPct);
+          }
+
+          if (milestonesRowEl) {
+            const milestoneDefs = [
+              { pct: 0, icon: '🌱', label: '0%' },
+              { pct: 25, icon: '🌿', label: '25%' },
+              { pct: 50, icon: '🌷', label: '50%' },
+              { pct: 75, icon: '🌸', label: '75%' },
+              { pct: 100, icon: '🌺', label: '100%' }
+            ];
+
+            milestonesRowEl.innerHTML = milestoneDefs
+              .map((m) => {
+                const isSelected = displayPct === m.pct;
+                return `
+                  <button
+                    type="button"
+                    onclick="setBloomPreview(${m.pct})"
+                    class="bloom-milestone-pill ${isSelected ? 'is-active' : ''}"
+                    title="معاينة مرحلة ${m.label}"
+                  >
+                    <span>${m.icon}</span>
+                    <span>${m.label}</span>
+                  </button>
+                `;
+              })
+              .join('');
+          }
+
+          if (achievementsGridEl) {
+            const badges = [
+              {
+                id: 'halfway',
+                title: 'نصف الطريق',
+                icon: '🌱',
+                unlocked: actualPct >= 50,
+                statusLabel: actualPct >= 50 ? 'مفتوح ✨' : 'قيد الوصول'
+              },
+              {
+                id: 'near-bloom',
+                title: 'قرب الإزهار',
+                icon: '🌷',
+                unlocked: actualPct >= 75,
+                statusLabel: actualPct >= 75 ? 'مفتوح ✨' : 'قيد الوصول'
+              },
+              {
+                id: 'full-course',
+                title: 'إتمام المنهج',
+                icon: '🏅',
+                unlocked: actualPct >= 100,
+                statusLabel: 'وسام ذهبي'
+              }
+            ];
+
+            const unlockedCount = badges.filter((b) => b.unlocked).length;
+            if (achievementsCountEl) {
+              achievementsCountEl.textContent = `${unlockedCount} / ${badges.length}`;
+            }
+
+            achievementsGridEl.innerHTML = badges
+              .map(
+                (b) => `
+                  <div class="achievement-tile ${b.unlocked ? 'is-unlocked' : ''}">
+                    <div>
+                      <div class="cb-text" style="font-size: 0.88rem; font-weight: 800;">${escapeHtml(b.title)}</div>
+                      <div class="cb-subtext" style="font-size: 0.74rem; font-weight: 700; margin-top: 0.18rem;">${escapeHtml(b.statusLabel)}</div>
+                    </div>
+                    <span style="font-size: 1.45rem; flex-shrink: 0;">${b.icon}</span>
+                  </div>
+                `
+              )
+              .join('');
+          }
+
+          renderPersonalLeaderboard(state.subjects);
+        } catch (_) {}
+      }
+
+      function renderPersonalLeaderboard(subjectList) {
+        try {
+          syncBestRecordsWithCurrentState();
+          const recordsGridEl = document.getElementById('leaderboard-records-grid');
+          const daysListEl = document.getElementById('leaderboard-days-list');
+          const subjectsListEl = document.getElementById('leaderboard-subjects-list');
+
+          if (recordsGridEl) {
+            const rec = state.bestRecords;
+            const tiles = [
+              { icon: '⏱️', label: 'أعلى دقائق بيوم', value: `${rec.maxMinutes} د` },
+              { icon: '🌿', label: 'أعلى نباتات بيوم', value: `${rec.maxPlants} نبتة` },
+              { icon: '💧', label: 'أعلى أكواب ماء', value: `${rec.maxWater} كوب` },
+              { icon: '📖', label: 'أعلى صفحات قرآن', value: `${rec.maxQuran} صفحة` }
+            ];
+            recordsGridEl.innerHTML = tiles
+              .map(
+                (t) => `
+                  <div class="record-tile cb-card-subtle">
+                    <div style="font-size: 1.15rem;">${t.icon}</div>
+                    <div class="cb-text" style="font-size: 0.92rem; font-weight: 800; margin-top: 0.2rem;">${escapeHtml(t.value)}</div>
+                    <div class="cb-subtext" style="font-size: 0.72rem; font-weight: 700; margin-top: 0.12rem;">${escapeHtml(t.label)}</div>
+                  </div>
+                `
+              )
+              .join('');
+          }
+
+          if (daysListEl) {
+            const dayMap = {};
+            state.sessions.forEach((sess) => {
+              if (!sess) return;
+              const dk = sess.dateKey || getLocalDayKey(new Date(sess.completedAt || Date.now()));
+              if (!dayMap[dk]) {
+                dayMap[dk] = { dateKey: dk, minutes: 0, plants: 0 };
+              }
+              dayMap[dk].minutes += Number(sess.minutes) || 0;
+              dayMap[dk].plants += 1;
+            });
+
+            const rankedDays = Object.values(dayMap)
+              .sort((a, b) => {
+                if (b.minutes !== a.minutes) return b.minutes - a.minutes;
+                return b.plants - a.plants;
+              })
+              .slice(0, 5);
+
+            if (!rankedDays.length) {
+              daysListEl.innerHTML = `<div class="cb-card cb-subtext" style="font-size: 0.78rem; font-weight: 700; text-align: center;">أتمي جلسة مذاكرة لتظهر أيامك المتصدرة هنا 🌱</div>`;
+            } else {
+              daysListEl.innerHTML = rankedDays
+                .map((d, idx) => {
+                  const medals = ['🥇', '🥈', '🥉'];
+                  const rankMark = medals[idx] || `#${idx + 1}`;
+                  const parts = d.dateKey.split('-').map(Number);
+                  const dtObj =
+                    parts.length === 3
+                      ? new Date(parts[0], parts[1] - 1, parts[2])
+                      : new Date();
+                  const cleanDate = formatCleanDateArabic(dtObj);
+                  return `
+                    <div class="leaderboard-row cb-card">
+                      <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 0;">
+                        <span class="leaderboard-rank-badge cb-card-subtle cb-text">${rankMark}</span>
+                        <div style="min-width: 0;">
+                          <div class="cb-text" style="font-size: 0.82rem; font-weight: 800;">${escapeHtml(cleanDate)}</div>
+                          <div class="cb-subtext" style="font-size: 0.72rem; font-weight: 700;">${d.plants} نبتة</div>
+                        </div>
+                      </div>
+                      <span class="pill-badge cb-btn">${d.minutes} د</span>
+                    </div>
+                  `;
+                })
+                .join('');
+            }
+          }
+
+          if (subjectsListEl) {
+            const list = Array.isArray(subjectList) ? subjectList : state.subjects;
+            const rankedSubjects = list
+              .map((sub) => ({
+                sub,
+                comp: getSubjectCompletion(sub)
+              }))
+              .sort((a, b) => {
+                if (b.comp.pct !== a.comp.pct) return b.comp.pct - a.comp.pct;
+                return b.comp.done - a.comp.done;
+              })
+              .slice(0, 6);
+
+            subjectsListEl.innerHTML = rankedSubjects
+              .map((item, idx) => {
+                const medals = ['🥇', '🥈', '🥉'];
+                const rankMark = medals[idx] || `#${idx + 1}`;
+                return `
+                  <div class="leaderboard-row cb-card">
+                    <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 0;">
+                      <span class="leaderboard-rank-badge cb-card-subtle cb-text">${rankMark}</span>
+                      <div style="min-width: 0;">
+                        <div class="cb-text" style="font-size: 0.84rem; font-weight: 800;">${escapeHtml(item.sub.icon)} ${escapeHtml(item.sub.title)}</div>
+                        <div class="cb-subtext" style="font-size: 0.72rem; font-weight: 700;">${item.comp.done} من ${item.comp.total} فصل</div>
+                      </div>
+                    </div>
+                    <span class="pill-badge cb-card-subtle cb-text">${item.comp.pct}%</span>
+                  </div>
+                `;
+              })
+              .join('');
+          }
+        } catch (_) {}
+      }
+
+      /* =================================================================
+         GLOBALS & INITIALIZATION
+         ================================================================= */
+      window.toggleTheme = toggleTheme;
+      window.togglePeriodicReminders = togglePeriodicReminders;
+      window.switchTab = switchTab;
+      window.onSimDateChange = onSimDateChange;
+      window.resetSimDate = resetSimDate;
+      window.addExamItem = addExamItem;
+      window.toggleExamDone = toggleExamDone;
+      window.removeExamItem = removeExamItem;
+      window.selectPresetMinutes = selectPresetMinutes;
+      window.applyCustomTimerMinutes = applyCustomTimerMinutes;
+      window.onTimerSubjectChange = onTimerSubjectChange;
+      window.toggleStudyTimer = toggleStudyTimer;
+      window.completeStudySession = completeStudySession;
+      window.resetStudyTimer = resetStudyTimer;
+      window.adjustDailyTracker = adjustDailyTracker;
+      window.toggleTopicChecked = toggleTopicChecked;
+      window.addChapterToSubject = addChapterToSubject;
+      window.removeChapterFromSubject = removeChapterFromSubject;
+      window.addSubjectItem = addSubjectItem;
+      window.toggleSubjectCollapse = toggleSubjectCollapse;
+      window.setAllSubjectsCollapsed = setAllSubjectsCollapsed;
+      window.renderStudyTab = renderStudyTab;
+      window.renderLibraryTab = renderLibraryTab;
+      window.handleLibraryOpenClick = handleLibraryOpenClick;
+      window.openLinkFallbackModal = openLinkFallbackModal;
+      window.closeLinkFallbackModal = closeLinkFallbackModal;
+      window.copyLibraryLink = copyLibraryLink;
+      window.selectSessionPlant = selectSessionPlant;
+      window.showSessionHoverInfo = showSessionHoverInfo;
+      window.setBloomPreview = setBloomPreview;
+      window.openReminderModal = openReminderModal;
+      window.closeReminderModal = closeReminderModal;
+      window.hideToast = hideToast;
+
+      function initCareBloom() {
+        try {
+          setupPwaSafely();
+          applyTheme(state.theme);
+          renderPeriodicRemindersButton();
+          syncDailyLogToCurrentDay();
+          syncBestRecordsWithCurrentState();
+          populateTimerSubjectSelect();
+
+          timerRemainingMs = state.timerMinutes * 60 * 1000;
+          const customInput = document.getElementById('custom-timer-minutes-input');
+          if (customInput) customInput.value = String(state.timerMinutes);
+
+          renderCountdown();
+          renderTimerDisplay();
+          renderWaterQuranTracker();
+          renderEnergyCard();
+          renderStudyTab();
+          renderLibraryTab();
+          renderGardenTab();
+          renderCareBloomTab();
+          switchTab(state.activeTab);
+
+          if (reminderIntervalId) clearInterval(reminderIntervalId);
+          reminderIntervalId = setInterval(runReminderCheck, 30000);
+        } catch (_) {}
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCareBloom, { once: true });
+      } else {
+        initCareBloom();
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        try {
+          if (!document.hidden) {
+            syncDailyLogToCurrentDay();
+            renderWaterQuranTracker();
+            renderEnergyCard();
+            renderCountdown();
+            tickTimer();
+            runReminderCheck();
+          }
+        } catch (_) {}
+      });
+
+      window.addEventListener('focus', () => {
+        try {
+          syncDailyLogToCurrentDay();
+          renderWaterQuranTracker();
+          renderEnergyCard();
+          renderCountdown();
+          tickTimer();
+          runReminderCheck();
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
